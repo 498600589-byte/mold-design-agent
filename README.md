@@ -1,4 +1,4 @@
-<a href="https://498600589-byte.github.io/mold-design-agent/"><img src="docs/cover.png" width="245" align="right" alt="AI 做模具，怎么又忘了？把经验写进 Wiki"></a>
+<a href="https://498600589-byte.github.io/mold-design-agent/"><img src="docs/welcome.svg" width="100%" alt="AI 模具设计助手 · 欢迎来试，也欢迎指出哪一步做不出来。"></a>
 
 # AI 模具设计助手
 
@@ -8,9 +8,9 @@
 
 **做这个项目，是为了帮工程师提效。** 把重复核对交给工具，设计选择和最终决定始终由人来做。你带来一个做不出来的反例，就可能帮下一位同行少走一次弯路。
 
-[**打开欢迎页**](https://498600589-byte.github.io/mold-design-agent/) · [下载首版](https://github.com/498600589-byte/mold-design-agent/releases/latest) · [三分钟试一单](上手/第一单.md) · [查中文规则](知识库/入口.md) · [提个反例](https://github.com/498600589-byte/mold-design-agent/issues/new/choose)
+[**打开欢迎页**](https://498600589-byte.github.io/mold-design-agent/) · [下载当前版](https://github.com/498600589-byte/mold-design-agent/releases/latest) · [三分钟试一单](上手/第一单.md) · [查中文规则](知识库/入口.md) · [提个反例](https://github.com/498600589-byte/mold-design-agent/issues/new/choose)
 
-<br clear="right">
+> **使用范围**　限非商业学习、研究和共创。禁止商业利用和修改主架构。欢迎提交案例、反例和资料修正。[许可全文](LICENSE) · [主架构与共创边界](上手/主架构与共创边界.md)
 
 ## 先试一件可以算清楚的事
 
@@ -34,7 +34,7 @@ python -X utf8 -B 工厂填写包/试用.py
 
 1. 下载项目并解压，使用支持读取本地文件的助手打开整个目录。[工作约定](AGENTS.md) 和 [项目技能](.agents/skills/mold-llm-wiki/SKILL.md) 说明如何查证和停下。
 2. 先试一道[不带聊天记录的审图题](上手/换个助手也能接手吗.md)。让助手说清楚采用哪一版、缺什么、什么条件下能继续。
-3. 用 [空表和字段说明](工厂填写包/README.md) 整理本厂资料，另存到公司受控目录。把有关联的现行资料提供给有权限的助手即可。无需一次填完所有表。
+3. 用 [空表和字段说明](工厂填写包/README.md) 在本地建立一份虚构练习档案，按问题补足相关条件。不要把本版用于实际商业接单、生产、收费服务或交付。
 4. 用 [规则检索](工具/查规则.py) 查依据。工厂实测、公开资料和工程假设分别记录。换图、换料、换机后重新核对。
 
 ```bash
@@ -42,7 +42,7 @@ python -X utf8 -B 工具/查规则.py 行位
 python -X utf8 -B 工具/查规则.py F02
 ```
 
-## 首版能做到哪里
+## 当前版能做到哪里
 
 - [中文 Wiki](知识库/wiki/index.md) 收集分型、侧抽、模架、多色模、产品、工艺和工厂评审规则。每条都可以查适用条件、需要的输入和验证方式。公开来源支持的范围与团队建议要分开判断。
 - [工程师工作流](上手/从接图到试模.md) 从收图、方案比选、模流分析到出图、设变和试模复盘。第一版提供方法、检索与部分确定性计算，未训练或发布模型权重。
@@ -54,4 +54,4 @@ python -X utf8 -B 工具/查规则.py F02
 
 [提问题或建议](https://github.com/498600589-byte/mold-design-agent/issues/new/choose) · [怎么参与和提交分支](CONTRIBUTING.md) · [下一版计划](上手/路线图.md) · [版本记录](CHANGELOG.md)
 
-**免费开源** · 本仓库的原创代码和文档采用 [MIT 许可](LICENSE)。外部引用和第三方资料的权利归各自权利人。只提交有权公开的内容。
+**公开源码，限非商业使用** · 本版适用[非商业使用与共创许可](LICENSE)。主架构由项目所有者维护。外部引用和第三方资料的权利归各自权利人。只提交有权公开的内容。

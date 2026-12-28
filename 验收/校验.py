@@ -20,7 +20,7 @@ def main():
     require(search(rows,["行位"]),"行位检索")
     require(not search(rows,["__no_such_rule__"]),"无结果检索")
     require(build()==(ROOT/"docs/rules.js").read_text("utf-8"),"请重新生成离线索引")
-    for p in [ROOT/"docs"/name for name in ["index.html","app.js","cover.png"]]:
+    for p in [ROOT/"docs"/name for name in ["index.html","app.js","structure.svg","welcome.svg"]]:
         require(p.is_file(),str(p))
     blanks=[p for d in ("空表","工程空表") for p in (ROOT/"工厂填写包"/d).glob("*.csv")]
     require(len(blanks)==16,"请核对空表数")
