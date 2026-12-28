@@ -1,4 +1,4 @@
-<a href="docs/cover.png"><img src="docs/cover.png" width="245" align="right" alt="AI 做模具，怎么又忘了？把经验写进 Wiki"></a>
+<a href="https://498600589-byte.github.io/mold-design-agent/"><img src="docs/cover.png" width="245" align="right" alt="AI 做模具，怎么又忘了？把经验写进 Wiki"></a>
 
 # AI 模具设计助手
 
@@ -8,7 +8,7 @@
 
 **做这个项目，是为了帮工程师提效。** 把重复核对交给工具，设计选择和最终决定始终由人来做。你带来一个做不出来的反例，就可能帮下一位同行少走一次弯路。
 
-[**下载首版**](https://github.com/498600589-byte/mold-design-agent/releases/latest) · [三分钟试一单](上手/第一单.md) · [查中文规则](知识库/入口.md) · [提个反例](https://github.com/498600589-byte/mold-design-agent/issues/new/choose)
+[**打开欢迎页**](https://498600589-byte.github.io/mold-design-agent/) · [下载首版](https://github.com/498600589-byte/mold-design-agent/releases/latest) · [三分钟试一单](上手/第一单.md) · [查中文规则](知识库/入口.md) · [提个反例](https://github.com/498600589-byte/mold-design-agent/issues/new/choose)
 
 <br clear="right">
 
@@ -28,7 +28,7 @@
 python -X utf8 -B 工厂填写包/试用.py
 ```
 
-没有 Python 也可以直接读 [甲厂报告](工厂填写包/演示/工厂甲-筛查结果.md) 和 [乙厂报告](工厂填写包/演示/工厂乙-筛查结果.md)。将项目解压后，双击 [欢迎页](docs/index.html) 可在本地查规则和体验换机。GitHub 文件页显示网页源码。
+没有 Python 也可以直接读 [甲厂报告](工厂填写包/演示/工厂甲-筛查结果.md) 和 [乙厂报告](工厂填写包/演示/工厂乙-筛查结果.md)。[在线查规则和体验换机](https://498600589-byte.github.io/mold-design-agent/)，或下载后双击 docs 目录里的 index.html 离线使用。
 
 ## 交给你自己的 AI
 
