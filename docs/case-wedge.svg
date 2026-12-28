@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" width="1000" height="420" role="img">
+<title>锁板与料柄的体积占比</title>
+<rect width="1000" height="420" fill="#071d31" rx="16"/>
+<g font-family="Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif">
+<text x="46" y="57" font-size="28" text-anchor="start" fill="#fff" font-weight="700">楔形锁板  /  一模一穴的胶量</text><text x="954" y="57" font-size="22" text-anchor="end" fill="#d4e1ea" font-weight="500">合计  2662.798 mm³</text><text x="46" y="136" font-size="25" text-anchor="start" fill="#73e7d4" font-weight="700">锁板</text><text x="954" y="136" font-size="25" text-anchor="end" fill="#ff9d58" font-weight="700">料柄与流道</text><text x="43" y="208" font-size="63" text-anchor="start" fill="#73e7d4" font-weight="700">47.82%</text><text x="957" y="208" font-size="63" text-anchor="end" fill="#ff9d58" font-weight="700">52.18%</text><path d="M46 260H478.2073037459094" stroke="#6fdec9" stroke-width="40"/><path d="M482.2073037459094 260H954" stroke="#ff934a" stroke-width="40"/><text x="46" y="330" font-size="25" text-anchor="start" fill="#fff" font-weight="500">1273.355 mm³</text><text x="954" y="330" font-size="25" text-anchor="end" fill="#fff" font-weight="500">1389.443 mm³</text><text x="46" y="386" font-size="21" text-anchor="start" fill="#a9c4d8" font-weight="500">只比较两部分的模型体积。实际损耗取决于回用要求和生产记录。</text>
+</g></svg>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三次设计复盘 · AI 模具设计助手</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#081e32;--fg:#3c5463;--sub:#b6cdda;--teal:#00695e;--mint:#64e1ce;--line:#cedbde;--orange:#ff9848}
+body{margin:0;font:16px/1.7 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;background:#f1f5f4;color:var(--ink);font-variant-numeric:tabular-nums}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:4px}
+header{background:#071b2e;color:white}
+.wrap{margin:auto;width:min(1140px,90%)}
+header .wrap,nav,.data,.steps,.refs,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+header .wrap{min-height:69px;padding:12px 0}
+header a{color:var(--mint);text-decoration:none}header strong{font-size:18px}header strong:before{content:"";display:inline-block;height:14px;width:5px;background:var(--orange);margin-right:10px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3.1vw,42px);line-height:1.4;margin:37px 0 8px;letter-spacing:-1px}
+p{color:var(--fg)}.lead{font-size:16px;max-width:54em}
+nav{justify-content:start;margin:23px 0 19px;gap:10px}
+nav a,.button,button{display:inline-block;color:var(--ink);background:white;padding:9px 20px;border:1px solid var(--line);border-radius:7px;text-decoration:none;font:inherit;font-weight:700;cursor:pointer}
+nav a[aria-current]{color:white;background:var(--teal);border-color:var(--teal)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #e46c12;outline-offset:3px}
+a:hover{text-decoration:underline}button:hover{background:#ecf7f4}button:disabled{opacity:.45;cursor:default}
+article{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden;display:grid;grid-template-columns:1.44fr 1fr}
+.stage{background:#071d31;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:20px 8px 28px}
+.graph{position:relative}#cursor{position:absolute;border:1.5px solid #ffcf97;transform:translateX(-50%);top:16%;height:58%;background:rgba(255,221,187,.08);border-radius:5px}.stage img{display:block;width:100%;height:auto}
+.pick{padding:16px 21px 0;border-top:1px solid #294357;margin:0 18px}
+.data{font-size:15px;color:#adc4d6;gap:5px}.data strong{font-size:20px;color:white}
+input{width:100%;accent-color:var(--orange);margin:10px 0 18px;cursor:pointer}
+.steps{flex-wrap:nowrap;gap:8px}
+.steps button{font-size:14px;background:#123451;color:white;border-color:#426681;padding:6px 12px}
+.steps button:hover{background:#245375}.steps small{color:var(--sub)}
+.read{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 0}
+.read b{display:block;font-size:clamp(16px,1.7vw,23px);font-weight:700;color:#ffa662;line-height:1.4}
+.read div{font-size:14px;color:var(--sub)}.read div+div b{color:var(--mint)}
+.copy{padding:clamp(23px,3vw,42px);display:flex;flex-direction:column;justify-content:center;gap:16px}
+.eyebrow{color:var(--teal);font-weight:700;letter-spacing:1px;font-size:14px}
+h2{font-size:clamp(23px,2.1vw,31px);line-height:1.35}
+.note{border-left:4px solid #fc8b3b;padding-left:14px;font-size:15px}
+.refs{justify-content:start;gap:12px;margin-top:5px;font-size:15px;font-weight:600}
+.button{background:#ffe7d0;border-color:#f7c497;color:#602c0a;padding:8px 14px}
+footer{margin:26px 0 38px;border-top:1px solid #cbd9dd;padding-top:19px;font-size:14px;color:#465f6c}
+footer span{max-width:57em}
+@media(max-width:880px){article{display:flex;flex-direction:column}.stage{padding:14px 3px 19px}.wrap{width:min(94%,670px)}h1{margin-top:24px}.pick{margin:0 14px;padding:12px 1px 0}nav{gap:6px}nav a{flex:1;padding:9px 3px;font-size:15px;text-align:center}header strong{font-size:16px}header a{font-size:14px}.lead{font-size:15px}.copy{padding:23px 19px}.steps button{font-size:13px;padding:8px}.steps small{font-size:12px}.data{font-size:13px}.data strong{font-size:17px}.read{gap:6px}.read b{font-size:17px}.read div{font-size:13px}.graph{margin-bottom:6px}.refs{gap:16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><strong>AI 模具设计助手</strong><a href="index.html">← 回到欢迎页</a></div></header>
+<main class="wrap">
+<h1>让一次改模，留下能复查的证据</h1>
+<p class="lead">先看第一版哪里出了问题，再对照改动和检查记录。三例均为公开产品的独立试设计，尚未开钢试模。</p>
+<nav aria-label="切换案例"><a href="#cover">通风上盖</a><a href="#ring">导光环</a><a href="#wedge">楔形锁板</a></nav>
+<article>
+<div class="stage">
+<div class="graph"><span id="cursor" hidden></span><img id="plot" src="case-cover.svg" width="1000" height="420" alt="通风上盖的顶出对照"></div>
+<div class="pick">
+<div class="data"><label for="position" id="question">顶出位置</label><strong id="distance"></strong></div>
+<input id="position" type="range" min="0" max="16" step="1" value="5">
+<div class="steps"><button id="back">上一点</button><small id="tick"></small><button id="next">下一点</button><button id="reset">回到原点</button></div>
+<div class="read" aria-live="polite"><div><span id="cap1"></span><b id="left"></b></div><div><span id="cap2"></span><b id="right"></b></div></div>
+</div>
+</div>
+<div class="copy">
+<div class="eyebrow" id="type"></div><h2 id="title"></h2>
+<p id="detail"></p><p id="change"></p><p class="note" id="limit"></p>
+<div class="refs"><a id="case" class="button" href="../案例/通风上盖/README.md">看完整复盘 →</a> <a id="csv" href="../案例/通风上盖/顶出对照.csv">查看原始表格</a></div>
+</div>
+</article>
+<noscript><p>互动需要启用 JavaScript。也可直接查阅<a href="https://github.com/498600589-byte/mold-design-agent/tree/main/案例">三例图文与抽查记录</a>。</p></noscript>
+<footer><a id="handover" href="../上手/让AI接手.md">怎么让自己的 AI 接手？</a><span>仅限非商业学习与共创。数字为模型检查或试算值，未提供客户图纸、厂商模型或加工程序。</span><a href="https://github.com/498600589-byte/mold-design-agent/issues/new?template=case.yml">我有不同结果，提交反例 ↗</a></footer>
+</main>
+<script src="case-data.js"></script><script src="cases.js"></script>
+</body></html>

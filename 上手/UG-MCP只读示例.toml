@@ -1,0 +1,19 @@
+# 不读取模型，不执行代码。仅供首次检查状态、查询接口帮助。替换实际路径，按需合并，不覆盖原配置。读件示例另见同目录的 UG与MCP接入.md。
+[mcp_servers.designcenter]
+command = 'C:\YourInstall\UGII\dcmcpserver\DcMcpServer.exe'
+cwd = 'C:\YourInstall\UGII\dcmcpserver'
+args = []
+startup_timeout_sec = 30
+tool_timeout_sec = 90
+default_tools_approval_mode = "prompt"
+enabled_tools = [
+  "dc_connection_status",
+  "dcopen-list-namespaces",
+  "dcopen-list-classes",
+  "dcopen-class-info",
+  "dcopen-member-info"
+]
+
+[mcp_servers.designcenter.env]
+MCP_SERVER = "designcenter"
+DC_TOOL_TIMEOUT = "60"
