@@ -1,0 +1,212 @@
+[
+  {
+    "id": "M01",
+    "title": "逐射分解",
+    "when": "制品含两种以上材料或颜色",
+    "action": "绘制各射新增体积、接合性质和暴露面",
+    "reject": "包覆体侵入保留钢件或遗漏界面功能",
+    "check": "叠加各射实体及模钢，核对成品体积",
+    "page": "01-多组分方案选择.md",
+    "source": "https://www.engelglobal.com/en/gb/products/injection-moulding-processes/multi-component-injection-moulding"
+  },
+  {
+    "id": "M02",
+    "title": "选定预件交接方式",
+    "when": "第二射需要改变首射支承",
+    "action": "按保留面和释放面比较转盘、分度板、退芯与机械手",
+    "reject": "新包覆面仍被原支承遮住",
+    "check": "逐状态审查留模与接收剖面",
+    "page": "01-多组分方案选择.md",
+    "source": "https://www.kraussmaffei.com/en/our-processes/multinject"
+  },
+  {
+    "id": "M03",
+    "title": "区分安全与工艺许可",
+    "when": "涉及模区自动搬运、异常清理或检维修",
+    "action": "落实设备安全防护及适用的危险能量隔离程序",
+    "reject": "旁路安全防护或用普通在位信号代替安全功能",
+    "check": "由授权人员按风险评估及设备文件验证",
+    "page": "01-多组分方案选择.md",
+    "source": "https://www.osha.gov/etools/machine-guarding/plastics-machinery/horizontal-injection-molding-machines"
+  },
+  {
+    "id": "M04",
+    "title": "转盘配对检查",
+    "when": "两个随转型芯轮流进入两固定腔",
+    "action": "在共同基准检查全部四种配对",
+    "reject": "仅验证初始合模方向",
+    "check": "逐对检查止口、导向、封胶和顶出位置",
+    "page": "02-双色转盘.md",
+    "source": "https://www.kraussmaffei.com/en/our-processes/multinject"
+  },
+  {
+    "id": "M05",
+    "title": "首射留模与选择性顶出",
+    "when": "首射件需随芯转位",
+    "action": "A 留件，B 成品按站顶出并确认清空",
+    "reject": "共顶导致首射脱落或顶针未回即转动",
+    "check": "记录开模、换位及取件后的逐芯占用状态",
+    "page": "02-双色转盘.md",
+    "source": "https://www.kraussmaffei.com/en/our-processes/multinject"
+  },
+  {
+    "id": "M06",
+    "title": "软胶断浇",
+    "when": "高延伸率软料拟自动切断浇口",
+    "action": "评估断浇方式和浇痕位置，保留替代方案",
+    "reject": "料头留在合模面或切断撕裂成品",
+    "check": "实际牌号热稳定试模检查拉丝和残根",
+    "page": "02-双色转盘.md",
+    "source": "https://www.avient.com/resources/knowledge-base/article/overmolding-mold-design"
+  },
+  {
+    "id": "M07",
+    "title": "换芯保持基准",
+    "when": "局部转芯或分度板搬运首射",
+    "action": "定义抬升、分度、回落各自的支撑和定位",
+    "reject": "中途无保持或落座需靠合模压正",
+    "check": "对比抬升前后及二射后基准偏差",
+    "page": "03-转芯与分度板.md",
+    "source": "https://www.kraussmaffei.com/en/our-processes/multinject"
+  },
+  {
+    "id": "M08",
+    "title": "带件扫掠验证",
+    "when": "分度板需先抬升再旋转",
+    "action": "以带件实体和最大突出物校核全行程",
+    "reject": "只检查旋转起点和终点",
+    "check": "复核热态间隙及抬升、转角、落座反馈",
+    "page": "03-转芯与分度板.md",
+    "source": "https://www.engelglobal.com/en/gb/products/injection-moulding-processes/multi-component-injection-moulding"
+  },
+  {
+    "id": "M09",
+    "title": "回退体积核对",
+    "when": "隔断滑块形成二射空间",
+    "action": "叠加退芯前后腔体并检查贯通及排气",
+    "reject": "退芯刮伤首射或新增空间连通禁胶区",
+    "check": "核对布尔差体与短射样",
+    "page": "04-型芯回退.md",
+    "source": "https://www.kraussmaffei.com/en/our-processes/multinject"
+  },
+  {
+    "id": "M10",
+    "title": "双位置承压",
+    "when": "隔断件两侧受不同射次压力",
+    "action": "分别设计前后位止挡、支承和动作许可",
+    "reject": "锁紧反馈异常或仅按延时注射",
+    "check": "核对承压方向、挠度及异常时禁射记录",
+    "page": "04-型芯回退.md",
+    "source": "https://www.kraussmaffei.com/en/our-processes/multinject"
+  },
+  {
+    "id": "M11",
+    "title": "机械手逐穴交接",
+    "when": "夹具从源穴转移到另一穴",
+    "action": "跟踪源穴清空、夹具有件、目的穴空及放后坐实",
+    "reject": "料态矛盾、掉件或目的穴已有件",
+    "check": "将源穴、目的穴与抓取时间绑定复核",
+    "page": "05-机械手转移.md",
+    "source": "https://www.engelglobal.com/en/gb/products/injection-moulding-processes/multi-component-injection-moulding"
+  },
+  {
+    "id": "M12",
+    "title": "跨机等待时限",
+    "when": "预件需托盘缓存或跨机包覆",
+    "action": "记录射间实际等待与界面温度并验证窗口",
+    "reject": "超窗件与正常件混用",
+    "check": "对比最长及最短等待样件的粘结和翘曲",
+    "page": "05-机械手转移.md",
+    "source": "https://www.avient.com/resources/knowledge-base/article/overmolding-processing"
+  },
+  {
+    "id": "M13",
+    "title": "双分型面开距",
+    "when": "中央模体转动且两面参与成型",
+    "action": "分别核对两侧净空、偏载和中间体支承",
+    "reject": "任一面未脱离即旋转或单侧启动未核载",
+    "check": "检查双侧带件扫掠与机厂工况确认",
+    "page": "06-转方与立方模.md",
+    "source": "https://www.engelglobal.com/en/company/media-center/news-press/maximum-output-on-the-smallest-footprint"
+  },
+  {
+    "id": "M14",
+    "title": "反转立方模配对",
+    "when": "上下分体分别携带装配件",
+    "action": "独立追踪面号、角度和装配配对",
+    "reject": "面号不明或装配后转动受阻",
+    "check": "核对装配保持力和活动功能",
+    "page": "06-转方与立方模.md",
+    "source": "https://www.arburg.com/en/us/smart-manufacturing/success-stories/detail/fobohas-rubiks-cube/"
+  },
+  {
+    "id": "M15",
+    "title": "多射启停履历",
+    "when": "三个及以上射次连续加工",
+    "action": "列空模、逐步充站、稳态、排空及异常恢复表",
+    "reject": "无前射合格件却允许后射",
+    "check": "按载体演算每拍的输入、输出和取件数",
+    "page": "07-三色与多组分.md",
+    "source": "https://www.arburg.com/media/daten/publications/today/ARBURG_today43_2010_680397_en_GB.pdf#page=11"
+  },
+  {
+    "id": "M16",
+    "title": "逐界面定义",
+    "when": "多组分涉及粘结及相对运动",
+    "action": "按实际接触面分别指定连接和功能",
+    "reject": "所有相邻材料统一要求粘牢",
+    "check": "分别验证剥离、机械保持与活动间隙",
+    "page": "07-三色与多组分.md",
+    "source": "https://www.arburg.com/en/us/product-world/injection-molding-machines/cube-mold-machines/allrounder-cube/"
+  },
+  {
+    "id": "M17",
+    "title": "嵌件落座防错",
+    "when": "金属件或线缆由夹具装载",
+    "action": "逐穴确认数量、方向、高度与夹具退出",
+    "reject": "缺件、双件、反装或突出仍允许合模",
+    "check": "在受控模拟中验证各异常的阻断结果",
+    "page": "08-金属嵌件包覆.md",
+    "source": "https://www.arburg.com/en/solutions/by-technology/overmoulding-inserts/"
+  },
+  {
+    "id": "M18",
+    "title": "嵌件极限封胶",
+    "when": "不可压缩嵌件厚度存在波动",
+    "action": "校核厚薄极限并评估浮动封胶行程和限位",
+    "reject": "最薄漏胶或最厚压伤",
+    "check": "用极限样件检查封胶、压痕和复位",
+    "page": "08-金属嵌件包覆.md",
+    "source": "https://www.avient.com/resources/knowledge-base/article/overmolding-part-design"
+  },
+  {
+    "id": "M19",
+    "title": "抗拔抗扭路径",
+    "when": "金属与塑料之间需传递载荷",
+    "action": "按载荷方向布置机械锁合并核对脱模",
+    "reject": "仅靠未经验证的界面附着或锁住模钢",
+    "check": "复核穿孔填充、抗拔、抗扭及断裂位置",
+    "page": "08-金属嵌件包覆.md",
+    "source": "https://www.avient.com/resources/knowledge-base/article/overmolding-part-design"
+  },
+  {
+    "id": "M20",
+    "title": "硬软胶粘结验证",
+    "when": "硬基体上包覆 TPE",
+    "action": "以真实牌号、色母和表面状态验证射间工艺窗口",
+    "reject": "凭材料简称承诺粘结或无验收限值",
+    "check": "按载体比较剥离、老化、翘曲和失效模式",
+    "page": "09-双色握柄评审样例.md",
+    "source": "https://www.avient.com/resources/knowledge-base/article/overmolding-processing"
+  },
+  {
+    "id": "M21",
+    "title": "两射浇口避让",
+    "when": "首射残根进入二射定位区域",
+    "action": "修改浇口位置或设置经核准的容纳区",
+    "reject": "残根垫高基体或二射冲击无背托薄片",
+    "check": "检查首射实样残根和二射短射序列",
+    "page": "09-双色握柄评审样例.md",
+    "source": "https://www.avient.com/resources/knowledge-base/article/overmolding-mold-design"
+  }
+]

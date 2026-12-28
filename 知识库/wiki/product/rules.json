@@ -1,0 +1,162 @@
+[
+  {
+    "id": "R01",
+    "title": "从最难填满的杯壁选进胶点",
+    "when": "薄壁杯的底部与侧面均可进胶",
+    "action": "比较每条流路的薄区、封膜带与末端排气",
+    "reject": "以流长壁厚比单独判定成型可行",
+    "check": "用逐穴短射顺序和圆周壁厚核对最弱方位",
+    "page": "01-薄壁容器.md",
+    "source": "https://www.engelglobal.com/en/gb/company/media-center/news-press/higher-margins-per-cup-the-optimised-e-motion-for-thin-wall-packaging"
+  },
+  {
+    "id": "R02",
+    "title": "用实际周期核多穴产出",
+    "when": "模内贴标杯拟增加穴数",
+    "action": "把贴标、冷却、取杯及停机纳入产能计算",
+    "reject": "用空循环时间承诺交货",
+    "check": "按统一统计时段复核各穴合格数和漏标率",
+    "page": "01-薄壁容器.md",
+    "source": "https://www.engelglobal.com/en/gb/company/media-center/news-press/higher-margins-per-cup-the-optimised-e-motion-for-thin-wall-packaging"
+  },
+  {
+    "id": "R03",
+    "title": "按导程与止转条件选旋退",
+    "when": "盖内连续牙考虑旋转脱模",
+    "action": "先指定止转载荷路径，再算相对旋退及推板余程",
+    "reject": "盖跟芯转动或末牙未离开已强推",
+    "check": "核相对转数、牙型退出与盖口完全离芯三个状态",
+    "page": "02-螺纹盖.md",
+    "source": "https://www.dme.net/wp-content/uploads/InstallationInstructions/HUD-Application-Guide.pdf"
+  },
+  {
+    "id": "R04",
+    "title": "筛除截断密封或全牙的芯型",
+    "when": "螺纹盖考虑用缩芯缩短传动链",
+    "action": "将固定刃与拼缝投到各牙和密封带上",
+    "reject": "仅凭螺纹外径认定缩芯可用",
+    "check": "逐截面核单边缩量和连续区覆盖",
+    "page": "02-螺纹盖.md",
+    "source": "https://www.dme.net/wp-content/uploads/2019/12/Collapsible_Cores-brochure_EN.pdf"
+  },
+  {
+    "id": "R05",
+    "title": "从针槽和带料方式选镶件",
+    "when": "连接器有密排针槽和薄隔墙",
+    "action": "先区分空壳与带料包覆，按净壁厚而非节距核充填",
+    "reject": "用节距替代最薄胶厚或漏算送料占位",
+    "check": "复核最薄隔墙、芯针支承和实际送料通道",
+    "page": "03-精密连接器.md",
+    "source": "https://www.sumitomo-chem.co.jp/sep/english/products/lcp/lcp_gu_connector.html"
+  },
+  {
+    "id": "R06",
+    "title": "用回流后状态核精密外壳",
+    "when": "表贴连接器须经历回流焊",
+    "action": "按同一测量基准记录热历程前后翘曲和端子共面性",
+    "reject": "只查成型后常温外形",
+    "check": "对照实际焊接曲线和装配限值分穴复测",
+    "page": "03-精密连接器.md",
+    "source": "https://www.sumitomo-chem.co.jp/sep/english/products/lcp/lcp_gu_connector.html"
+  },
+  {
+    "id": "R07",
+    "title": "按功能件与标识工序拆分外壳",
+    "when": "外壳同时带按钮、透光件或多种标识",
+    "action": "按材料、活动间隙和印刷区域比较拆件与整体成型",
+    "reject": "未核透光或按键功能就合并模腔",
+    "check": "把拆分清单与装配、印刷定位逐项核对",
+    "page": "04-外观深壳.md",
+    "source": "https://www.protolabs.com/resources/partnerships/mindsett/"
+  },
+  {
+    "id": "R08",
+    "title": "按深芯实际抱紧点布顶出",
+    "when": "深壳有纹面、内筋及开窗槽端",
+    "action": "沿全程识别留模侧并让推件落在允许支承区",
+    "reject": "只看全开终点或顶针直接压在薄壁禁痕区",
+    "check": "核起步扫掠、接触带厚度与实样拖痕",
+    "page": "04-外观深壳.md",
+    "source": "https://www.protolabs.com/resources/design-tips/using-ejector-pins-properly-on-molded-parts/"
+  },
+  {
+    "id": "R09",
+    "title": "从有效光区布置浇口与取件面",
+    "when": "透明件有明确光轴和有效口径",
+    "action": "把浇根、拼缝和取件接触区映射至光学图",
+    "reject": "只查外观透亮或忽略夹具接触痕",
+    "check": "核面形与配光，按实际基准比较修边前后",
+    "page": "05-透明光学件.md",
+    "source": "https://www.engelglobal.com/en/products/injection-moulding-processes/precision-injection-moulding"
+  },
+  {
+    "id": "R10",
+    "title": "比较厚透镜单次与多层路线",
+    "when": "厚薄差使单次成型面形或节拍受限",
+    "action": "用同一有效口径比较压缩行程、界面和热史",
+    "reject": "仅凭壁厚改多层且未验证界面",
+    "check": "将单层样、预件和包覆件在相同检测条件下对照",
+    "page": "05-透明光学件.md",
+    "source": "https://www.engelglobal.com/en/products/injection-moulding-processes/precision-injection-moulding"
+  },
+  {
+    "id": "R11",
+    "title": "按齿形与轴孔基准确定成型件",
+    "when": "塑料外齿轮拟沿轴向开模",
+    "action": "核齿面退出路径、齿圈与轴芯共同定位",
+    "reject": "按分度圆直接开框或把斜齿按直齿直抽",
+    "check": "以轴孔基准复核整圈退让和齿面跳动",
+    "page": "06-塑料齿轮.md",
+    "source": "https://khkgears.net/pdf/2023/spur-gears.pdf"
+  },
+  {
+    "id": "R12",
+    "title": "核实齿轮轴孔再加工条件",
+    "when": "轴孔或键槽考虑出模后切削",
+    "action": "先查系列限制、内部缺陷及装夹余量",
+    "reject": "默认所有注塑轮毂均能直接铰孔",
+    "check": "比较切削前后的跳动与孔壁完整性",
+    "page": "06-塑料齿轮.md",
+    "source": "https://khkgears.net/pdf/2023/spur-gears.pdf"
+  },
+  {
+    "id": "R13",
+    "title": "按螺钉入口选通孔或盲端嵌件",
+    "when": "支架螺纹件计划预放在芯针上",
+    "action": "核螺钉方向、芯针可插深度和端面封胶",
+    "reject": "把对称件的免判向逻辑套给盲端件",
+    "check": "用极限嵌件和实际芯针验证落座及退出",
+    "page": "07-嵌件支架.md",
+    "source": "https://www.spirol.com/product/threaded-inserts-for-plastics/molded-in-inserts/"
+  },
+  {
+    "id": "R14",
+    "title": "按支架载荷比较模内和后植路线",
+    "when": "螺纹支架需承受重复紧固",
+    "action": "分别建立模内上料和后植压装的工艺与受力图",
+    "reject": "仅看螺纹规格或跨系列共用孔径",
+    "check": "按各自工装和孔形试样核抗拔、抗扭和柱根开裂",
+    "page": "07-嵌件支架.md",
+    "source": "https://www.spirol.com/product/threaded-inserts-for-plastics/"
+  },
+  {
+    "id": "R15",
+    "title": "依据界面功能选择包覆或独立密封圈",
+    "when": "硬壳周边要求连续密封",
+    "action": "先确认可更换性，再核材料配对、预件交接和温度窗口",
+    "reject": "只按软胶硬度选料或忽略拆换要求",
+    "check": "对真实材料组合核界面保持和老化结果",
+    "page": "08-软硬密封件.md",
+    "source": "https://www.kraiburg-tpe.com/en/tpe-multi-component-injection-molding"
+  },
+  {
+    "id": "R16",
+    "title": "分开验证模内封胶与装配密封",
+    "when": "二射软唇沿硬壳形成闭合接触线",
+    "action": "分别校核二射止胶、唇高与总成压缩",
+    "reject": "直接把模具干涉量当作装配压缩值",
+    "check": "按周向极限间距核压缩并按协议测泄漏",
+    "page": "08-软硬密封件.md",
+    "source": "https://www.avient.com/resources/knowledge-base/article/overmolding-part-design"
+  }
+]

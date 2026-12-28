@@ -1,0 +1,19 @@
+name: 建议新功能或补充经验
+description: 哪件重复工作值得交给 AI？
+title: "[建议] "
+body:
+  - type: markdown
+    attributes:
+      value: 请用可公开的通用情形说明，不附客户资料。我们一起讨论做法。
+  - type: textarea
+    id: need
+    attributes:
+      label: 你想解决的具体问题
+      description: 今天怎么做，哪一点最费时间或容易漏？
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: 怎样才算做得更好
+      description: 比如少一次重复输入，或能在改图后指出漏改的孔表。

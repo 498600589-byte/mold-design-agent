@@ -1,0 +1,182 @@
+[
+  {
+    "id": "B01",
+    "title": "根据推出动作选两板模架",
+    "when": "拟用顶针、脱料板或开模牵引脱料",
+    "action": "画分型、留模及推件路径，标清承板与驱动",
+    "reject": "脱料板无导向或无回程路径",
+    "check": "按动作图逐层核对系列剖面",
+    "page": "01-模架结构与系列.md",
+    "source": "https://www.futaba.co.jp/en/product/precision/components/mold/outline/moldbase2"
+  },
+  {
+    "id": "B02",
+    "title": "多分型面流道分离",
+    "when": "拟用点浇口或固定侧浮动板",
+    "action": "分开列拉料、断浇、料柄脱离和取件行程",
+    "reject": "去掉流道脱料板后没有替代脱离机构",
+    "check": "检查分型先后及限位闭合",
+    "page": "01-模架结构与系列.md",
+    "source": "https://www.futaba.co.jp/en/product/precision/components/mold/outline/moldbase3"
+  },
+  {
+    "id": "B03",
+    "title": "跨厂牌模架复配",
+    "when": "准备改用另一厂家或另一模架系列",
+    "action": "建立板件功能对照表，复核安装基准与孔系",
+    "reject": "仅按系列字母或尺寸代码替换",
+    "check": "比较两版分层图及选配表",
+    "page": "01-模架结构与系列.md",
+    "source": "https://www.dme.net/wp-content/uploads/PDFCatalogs/MoldBases%26PlatesCatalog2022.pdf#page=33"
+  },
+  {
+    "id": "B04",
+    "title": "从镶件反推穴距",
+    "when": "计划多腔排位或新增旋退机构",
+    "action": "按镶件、相邻钢桥及传动外形构造节距",
+    "reject": "只按塑件外径排穴，遗漏齿轮或水路",
+    "check": "测最窄钢桥和运动交叠",
+    "page": "02-排穴与安装包络.md",
+    "source": "https://www.dme.net/sites/default/files/technical-guides/DME_HUD_Application.pdf#page=3"
+  },
+  {
+    "id": "B05",
+    "title": "板幅与有效开框区分审",
+    "when": "已确定料号幅面和初步阵列",
+    "action": "在逐层孔位图上叠加开框与禁入区",
+    "reject": "板宽有余但导柱孔、水孔或夹槽侵入",
+    "check": "给出每层的最不利余量",
+    "page": "02-排穴与安装包络.md",
+    "source": "https://www.dme.net/wp-content/uploads/PDFCatalogs/MoldBases%26PlatesCatalog2022.pdf#page=20"
+  },
+  {
+    "id": "B06",
+    "title": "承板工况与偏载",
+    "when": "型腔偏置或充填不平衡",
+    "action": "把分区载荷及力矩传到实际支承面",
+    "reject": "将不同时刻峰值相加或忽略侧向力",
+    "check": "复核各时刻合力中心",
+    "page": "03-板厚强度与支撑.md",
+    "source": "https://help.autodesk.com/view/MFIA/2026/ENU/?guid=MoldflowInsight_CLC_Modelprep_Molds_for_injection_molding_Clamp_force_calculation_Modeling_for_accurate_clamp_html"
+  },
+  {
+    "id": "B07",
+    "title": "板厚与允许张开量",
+    "when": "深盲框、孔槽或跨距可能削弱钢板",
+    "action": "按净截面和实际支承评估应力与挠度",
+    "reject": "用整板名义厚度代替开框后的承载截面",
+    "check": "将封胶面相对位移与允许值比较",
+    "page": "03-板厚强度与支撑.md",
+    "source": "https://courses.grainger.illinois.edu/tam251/fa2016/BeamDeflectionTables.pdf#page=1"
+  },
+  {
+    "id": "B08",
+    "title": "支撑柱落座与避让",
+    "when": "在模脚之间加柱减小承板挠曲",
+    "action": "追踪两端传力、接触和顶出板通孔",
+    "reject": "一端悬空或柱体挡住顶出",
+    "check": "核承压面、柱长公差和顶出扫掠",
+    "page": "03-板厚强度与支撑.md",
+    "source": "https://www.dme.net/Pages/ThreadedSupportPillars.php"
+  },
+  {
+    "id": "B09",
+    "title": "模脚与顶出可动空间",
+    "when": "模脚高度或顶针板叠层变化",
+    "action": "在同一截面扣除支座、叠厚与限位占位",
+    "reject": "直接把模脚长度当作可顶行程",
+    "check": "比较最小可用行程和最大需求",
+    "page": "04-模脚与顶出空间.md",
+    "source": "https://www.futaba.co.jp/en/product/precision/components/mold/outline/spec_selection"
+  },
+  {
+    "id": "B10",
+    "title": "顶针板导向与维护路线",
+    "when": "顶出负载偏心或采用导向顶出",
+    "action": "标明导向安装侧、有效长度和拆卸顺序",
+    "reject": "顶出后失去导向或拆箱后板件失去约束",
+    "check": "核全程导向及回位许可",
+    "page": "04-模脚与顶出空间.md",
+    "source": "https://www.dme.net/wp-content/uploads/PDFCatalogs/MoldBases%26PlatesCatalog2022.pdf#page=154"
+  },
+  {
+    "id": "B11",
+    "title": "导入顺序和配合分段",
+    "when": "确定导柱、导套及突出细芯",
+    "action": "核对首次接触位置并区分固定段和滑动段",
+    "reject": "突出件先碰，导向尚未建立",
+    "check": "复核最不利孔轴和热态偏移",
+    "page": "05-导向定位与耐磨.md",
+    "source": "https://uk.misumi-ec.com/pdf/mold/Mold-din_en_202407_020-021.pdf#page=1"
+  },
+  {
+    "id": "B12",
+    "title": "精定位与闭合承载",
+    "when": "精细插穿或双侧定位件同时工作",
+    "action": "分开评审导入、精定位与闭合止面",
+    "reject": "定位副互相争位或普通导柱承担未核侧力",
+    "check": "逐位置检查配合、啮合和止面",
+    "page": "05-导向定位与耐磨.md",
+    "source": "https://de.misumi-ec.com/files/docs/request-catalog/de/mold-din_de.pdf#page=35"
+  },
+  {
+    "id": "B13",
+    "title": "耐磨材料与更换设计",
+    "when": "滑动面使用镀层或自润滑耐磨板",
+    "action": "核配副材料、润滑、石墨塞和更换路线",
+    "reject": "同类镀层互磨未验证或钻孔破坏润滑塞",
+    "check": "按具体料号图检查孔位和维护间隙",
+    "page": "05-导向定位与耐磨.md",
+    "source": "https://www.dme.net/wear-plates-faq/"
+  },
+  {
+    "id": "B14",
+    "title": "定位环与喷嘴联合匹配",
+    "when": "目标注塑机或入口组件改变",
+    "action": "同一轴向剖面核对孔环、喷嘴及浇口套",
+    "reject": "只核外径或将名义英寸直接套公制孔",
+    "check": "复核轴向落座和球面配合",
+    "page": "06-喷嘴定位环与接头.md",
+    "source": "https://www.dme.net/wp-content/uploads/PDFCatalogs/MoldBases%26PlatesCatalog.pdf#page=7"
+  },
+  {
+    "id": "B15",
+    "title": "冷却快接方向与阀型",
+    "when": "配置模端插头、设备套筒和软管",
+    "action": "以成对料号核螺纹、阀芯及介质条件",
+    "reject": "外径相近却不在允许配对表中",
+    "check": "试验逐路流量、压降和断开状态",
+    "page": "06-喷嘴定位环与接头.md",
+    "source": "https://www.dme.net/wp-content/uploads/PDFCatalogs/SectionE.pdf#page=49"
+  },
+  {
+    "id": "B16",
+    "title": "整架与零件采购对账",
+    "when": "整套模架与单购件并列采购",
+    "action": "展开随组件并换算单位后核净购量",
+    "reject": "随附导向与单件重复采购或漏件",
+    "check": "由装配位置反查采购行",
+    "page": "07-标准件采购与BOM.md",
+    "source": "https://www.dme.net/wp-content/uploads/PDFCatalogs/MoldBases%26PlatesCatalog2022.pdf#page=20"
+  },
+  {
+    "id": "B17",
+    "title": "标准件代用与到货复核",
+    "when": "支撑柱或其他标准件拟代用或到货",
+    "action": "按料号图验材料、公差、安装及维护功能",
+    "reject": "名义长度相同但端部或紧固形式不同",
+    "check": "比对批准图、批次和装配结果",
+    "page": "07-标准件采购与BOM.md",
+    "source": "https://www.dme.net/Pages/ThreadedSupportPillars.php"
+  },
+  {
+    "id": "B18",
+    "title": "订货代码拆解与候选边界",
+    "when": "从样本示例选择实际模架",
+    "action": "解析系列、幅面、两板厚度、模脚及顶出材料选项",
+    "reject": "用代码数字直接当毫米尺寸或将目录组合当作已批准",
+    "check": "将每个字段回指对应表头并重新计算",
+    "page": "08-双穴模架选型算例.md",
+    "source": "https://www.dme.net/wp-content/uploads/PDFCatalogs/MoldBases%26PlatesCatalog2022.pdf#page=20"
+  }
+]

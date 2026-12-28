@@ -1,0 +1,232 @@
+[
+  {
+    "id": "F01",
+    "title": "交图版本核对",
+    "when": "研发发来产品模型和图纸",
+    "action": "登记产品版本、装配基准及优先级",
+    "reject": "模型与公差图冲突未决",
+    "check": "核对图纸清单与研发书面答复",
+    "page": "01-研发交图与立项.md",
+    "source": "https://www.aiag.org/docs/default-source/quality-/apqp_cp-faqs.pdf#page=2"
+  },
+  {
+    "id": "F02",
+    "title": "确认外观禁区",
+    "when": "布置浇口与顶出",
+    "action": "在同版模型标明浇痕和顶痕候选位置",
+    "reject": "禁痕区交叠或接受标准不清",
+    "check": "复核位置图和客户决定",
+    "page": "01-研发交图与立项.md",
+    "source": "https://www.protolabs.com/en-gb/help-centre/manufacturing-analysis/"
+  },
+  {
+    "id": "F03",
+    "title": "产品改胶签核",
+    "when": "倒扣方案涉及产品改动",
+    "action": "列出原案、改后剖面和配合件影响",
+    "reject": "以口头意见代替受控产品改版",
+    "check": "比对批准模型和改前改后差异",
+    "page": "02-DFM问题表与客户签核.md",
+    "source": "https://www.protolabs.com/en-gb/help-centre/manufacturing-analysis/"
+  },
+  {
+    "id": "F04",
+    "title": "检查早期顶出",
+    "when": "深壳槽端可能挂芯",
+    "action": "分析起步至终点的中间状态及各滑块",
+    "reject": "只验证终点或遗漏关联零件",
+    "check": "检查扫掠或加密求交及单独关闭记录",
+    "page": "02-DFM问题表与客户签核.md",
+    "source": "https://www.protolabs.com/en-gb/help-centre/manufacturing-analysis/"
+  },
+  {
+    "id": "F05",
+    "title": "筋柱积料复核",
+    "when": "筋根或螺柱与外观壁交会",
+    "action": "剖切厚区，比较减胶及刚度风险",
+    "reject": "外观或装配要求未定义即改胶",
+    "check": "按客户限度样及功能方法复核",
+    "page": "02-DFM问题表与客户签核.md",
+    "source": "https://www.protolabs.com/en-gb/resources/design-tips/adding-strength-to-injection-moulded-parts/"
+  },
+  {
+    "id": "F06",
+    "title": "确认完整牌号",
+    "when": "来图仅写 PC/ABS 或 CYCOLOY",
+    "action": "确认完整后缀、地区、色号与认可要求",
+    "reject": "仅凭材料系列名确定采购牌号",
+    "check": "核对客户清单和原厂适用材料资料",
+    "page": "03-材料牌号与收缩估算.md",
+    "source": "https://www.sabic.com/en/industries/automotive/polymers/materials/cycoloy"
+  },
+  {
+    "id": "F07",
+    "title": "分开净重与射量",
+    "when": "按指定版模型的净体积估算耗料",
+    "action": "保留固态密度依据并另计每模实际排出物",
+    "reject": "以固体体积直接代替熔体计量",
+    "check": "复查单位、流道及实际称量结果",
+    "page": "03-材料牌号与收缩估算.md",
+    "source": "https://www.sabic.com/en/Images/SABIC-Healthcare-Brochure-Final_tcm1010-5077.pdf#page=28"
+  },
+  {
+    "id": "F08",
+    "title": "处理物性冲突",
+    "when": "同后缀公开资料数值不同",
+    "action": "核对条件、版本和供应地区并向供应商确认",
+    "reject": "取平均值或将熔指换算为设备射速",
+    "check": "保存两版记录及适用资料",
+    "page": "03-材料牌号与收缩估算.md",
+    "source": "https://www.sabic.com/en/Images/SABIC-ETP-Product-Portfolio-Americas_tcm1010-36293.pdf#page=5"
+  },
+  {
+    "id": "F09",
+    "title": "机台螺杆联合匹配",
+    "when": "同机型提供多个螺杆档",
+    "action": "按型号、单元和直径锁定同一列参数",
+    "reject": "混用各档最高压力和最大射量",
+    "check": "回查原厂样本与实际设备配置",
+    "page": "04-机台与螺杆匹配.md",
+    "source": "https://www.yizumi.com/uploads/2025-03-05/bfa34588-8b52-4087-b07c-1e4bd8dc5b321741142436300.pdf#page=11"
+  },
+  {
+    "id": "F10",
+    "title": "核查装模净空",
+    "when": "候选设备进入初筛",
+    "action": "分侧检查拉杆、模厚、开模、开距及顶出",
+    "reject": "任何硬尺寸不满足且无批准改案",
+    "check": "核对四边差值和取件扫掠",
+    "page": "04-机台与螺杆匹配.md",
+    "source": "https://www.yizumi.com/uploads/2025-03-05/bfa34588-8b52-4087-b07c-1e4bd8dc5b321741142436300.pdf#page=11"
+  },
+  {
+    "id": "F11",
+    "title": "按受压投影校核锁模",
+    "when": "判定充填与保压所需锁模力",
+    "action": "按同一时刻各区域压力积分并检查偏载",
+    "reject": "用螺杆注射压力代替平均腔压",
+    "check": "检查投影方向、压力历程与单位",
+    "page": "04-机台与螺杆匹配.md",
+    "source": "https://help.autodesk.com/view/MFIA/2026/ENU/?guid=MoldflowInsight_CLC_Modelprep_Molds_for_injection_molding_Clamp_force_calculation_Modeling_for_accurate_clamp_html"
+  },
+  {
+    "id": "F12",
+    "title": "区分假设和允许载荷",
+    "when": "以情景平均腔压筛选设备",
+    "action": "明示假设压力和额定利用率",
+    "reject": "将情景计算签作实机结论",
+    "check": "复核实际模具、公用工程与设备曲线",
+    "page": "04-机台与螺杆匹配.md",
+    "source": "https://help.autodesk.com/view/MFIA/2026/ENU/?guid=MoldflowInsight_CLC_Results_Fill_or_flow_results_Clamp_force_result_html"
+  },
+  {
+    "id": "F13",
+    "title": "双点进胶方案决策",
+    "when": "深壳设有多个进胶点",
+    "action": "比较同步、顺序、移位和排气影响",
+    "reject": "用路径动画保证无熔接或困气",
+    "check": "在共同边界下核对分析与短射样",
+    "page": "05-方案决策与设计冻结.md",
+    "source": "https://www.agiliantech.com/blog/injection-mold-tooling-roadmap-how-to-get-from-smart-design-to-t1-samples/"
+  },
+  {
+    "id": "F14",
+    "title": "按范围冻结设计",
+    "when": "准备采购钢料或发布加工图",
+    "action": "列明版本、开放项和受影响件号",
+    "reject": "无授权放行或误发未决零件",
+    "check": "复核产品、模具、工艺和质量签核",
+    "page": "05-方案决策与设计冻结.md",
+    "source": "https://www.aiag.org/docs/default-source/quality-/apqp_cp-faqs.pdf#page=2"
+  },
+  {
+    "id": "F15",
+    "title": "钢料和外协追溯",
+    "when": "毛坯入库或外协回厂",
+    "action": "绑定件号、炉批、处理批和尺寸报告",
+    "reject": "材质或工艺版本不符",
+    "check": "核对基准、硬度和精修余量",
+    "page": "06-开钢加工与装配.md",
+    "source": "https://www.agiliantech.com/blog/injection-mold-tooling-roadmap-how-to-get-from-smart-design-to-t1-samples/"
+  },
+  {
+    "id": "F16",
+    "title": "深槽精加工检查",
+    "when": "深筋槽需铣削或成形放电",
+    "action": "核对刀具夹具包络、电极及坐标版本",
+    "reject": "仅验刀尖或误用旧版电极",
+    "check": "复核基准、残料与槽底尺寸",
+    "page": "06-开钢加工与装配.md",
+    "source": "https://www.protolabs.com/resources/blog/what-is-electrical-discharge-machining/"
+  },
+  {
+    "id": "F17",
+    "title": "装配转试模",
+    "when": "模具完成装配拟上机",
+    "action": "检查防护、动作、回路和安全验证记录",
+    "reject": "旁路保护或故障未经处置",
+    "check": "由授权人员确认现场设备条件",
+    "page": "06-开钢加工与装配.md",
+    "source": "https://www.osha.gov/etools/machine-guarding/plastics-machinery/horizontal-injection-molding-machines"
+  },
+  {
+    "id": "F18",
+    "title": "区分 T0 与 T1",
+    "when": "首次检查和工程样件验证",
+    "action": "按协议分开机构试验与产品检验",
+    "reject": "把机构动作通过当作产品批准",
+    "check": "核对每轮范围、证据和未决项",
+    "page": "07-T0与T1试模.md",
+    "source": "https://www.mastars.com/resources/tech-blog/injection-mold-trial-stages-t0-t1-t2-t3/"
+  },
+  {
+    "id": "F19",
+    "title": "工程样件追溯",
+    "when": "提交首轮样件",
+    "action": "绑定材料、模次、穴号、曲线和检验报告",
+    "reject": "挑件送样或虚填未测信号",
+    "check": "逐件反查实际工艺记录",
+    "page": "07-T0与T1试模.md",
+    "source": "https://www.protolabs.com/services/injection-molding/quality/inspections/"
+  },
+  {
+    "id": "F20",
+    "title": "改模回归验证",
+    "when": "缺陷分析后实施修正",
+    "action": "复测原缺陷与受影响功能",
+    "reject": "仅检查表面改善就结案",
+    "check": "保留同条件前后对照与关闭人",
+    "page": "07-T0与T1试模.md",
+    "source": "https://www.mastars.com/resources/tech-blog/injection-mold-trial-stages-t0-t1-t2-t3/"
+  },
+  {
+    "id": "F21",
+    "title": "试产控制计划",
+    "when": "工程样准备转入试生产",
+    "action": "定义稳定段抽样、异常隔离和生产统计口径",
+    "reject": "用首件或理论周期承诺持续产出",
+    "check": "按时间和穴号复核良品及停机记录",
+    "page": "08-试产交接与变更.md",
+    "source": "https://www.aiag.org/docs/default-source/quality-/aiag-plexus-apqp-white-paper-2023.pdf#page=5"
+  },
+  {
+    "id": "F22",
+    "title": "交模与移厂确认",
+    "when": "更换生产设备或接收地点",
+    "action": "交付竣工图、工艺、维护和质量文件并现场复验",
+    "reject": "目标设备和接口未确认",
+    "check": "核对接收方样件、动作和生产记录",
+    "page": "08-试产交接与变更.md",
+    "source": "https://www.aiag.org/docs/default-source/quality-/apqp_cp-faqs.pdf#page=2"
+  },
+  {
+    "id": "F23",
+    "title": "控制材料与工艺变更",
+    "when": "更换后缀、设备、工艺或改钢",
+    "action": "按协议申请、验证、批准并规定生效批次",
+    "reject": "旧新料混用或未获实施批准",
+    "check": "追溯首批、旧版处置、回退及复核记录",
+    "page": "08-试产交接与变更.md",
+    "source": "https://assets.bosch.com/media/global/bosch_group/purchasing_and_logistics/information_for_business_partners/downloads/quality_docs/specific_regulations/sicr-process-supplier-manual.pdf#page=2"
+  }
+]

@@ -1,0 +1,25 @@
+name: 报告反例或错误
+description: 工程判断、文字、计算或流程哪里不成立？
+title: "[反例] "
+body:
+  - type: markdown
+    attributes:
+      value: 欢迎质疑。请用脱敏描述或虚构输入，不上传内部图档、工厂参数和个人信息。
+  - type: input
+    id: where
+    attributes:
+      label: 哪一页、哪条规则或哪个工具
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 什么条件下，哪里不成立
+      description: 写清实际与预期的区别。没有验证过的部分请注明。
+    validations:
+      required: true
+  - type: textarea
+    id: test
+    attributes:
+      label: 你建议怎样复核或修改
+      description: 可以给一个能公开的反例、试验办法或来源链接。

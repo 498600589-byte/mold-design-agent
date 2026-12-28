@@ -1,0 +1,122 @@
+[
+  {
+    "id": "P01",
+    "title": "任务书怎样确定目标和放行边界",
+    "when": "客户询价、研发改图、移厂或扩量",
+    "action": "把功能、交付物、验收和经济边界变成可追溯条件。发出任务书前由研发、模具、工艺、质量、采购联合确认。",
+    "reject": "采购与设计图版次不同，客户要求与现场能力矛盾",
+    "check": "逐项匹配来源和可测指标，与实际资源对照",
+    "page": "01-设计任务书.md",
+    "source": "https://www.aiag.org/training-and-resources/manuals/details/APQP-3"
+  },
+  {
+    "id": "P02",
+    "title": "不改产品时如何比较开模方向",
+    "when": "外壳深腔、侧孔或闭合环槽",
+    "action": "在装配坐标锁定零件，同时建立候选开模坐标。按投影、方向可见性和主芯包紧分区，合并可同向释放的区域。",
+    "reject": "小投影方案新增卡死区，或分型边穿过客户密封禁区",
+    "check": "比较至少两个有理由的方向或记录为何只有一个，剖切并沿真实方向扫掠，局部起步复核",
+    "page": "02-开模方向.md",
+    "source": "https://www.sciencedirect.com/science/article/pii/S0007850607608580"
+  },
+  {
+    "id": "P03",
+    "title": "什么时候退回研发，怎么提最小改动",
+    "when": "退模被阻、孔下封钢、厚大柱根和受力薄壁冲突",
+    "action": "保留原件先比较改机构、改分型面与镶件。允许改件时再提出穿孔、局部补胶、掏空或拆件，注明失去的功能。",
+    "reject": "未经授权删除卡扣、降低密封或削弱承载",
+    "check": "两路线均按最坏工况复算，标记哪项约束必须放宽，需实测的功能先挂起",
+    "page": "03-退回研发.md",
+    "source": "https://www.protolabs.com/resources/guides-and-trend-reports/designing-for-moldability-complex-features/"
+  },
+  {
+    "id": "P04",
+    "title": "从排穴与浇口禁区反推布局",
+    "when": "多穴、多浇口或非对称布置",
+    "action": "按有效工时估算最低穴数。把胶道、滑块、水路、顶针、接头和取件手爪画进同一方案，再剔除不允许留痕的进胶位置。",
+    "reject": "看似等长的支路导致先满穴过保压，或残痕侵入配合面",
+    "check": "产出=工时×3600×穴数×良率÷周期。按穴比较压力流量与受力中心，核实停穴限制",
+    "page": "04-排位与浇口.md",
+    "source": "https://help.autodesk.com/view/MFC/2025/ENU/?guid=MoldflowComm_CLC_Analyses_analysis_sequences_Runner_Balance_analysis_Runner_balancing_html"
+  },
+  {
+    "id": "P05",
+    "title": "从体积流量算过口速度与表观剪切",
+    "when": "有多个浇口或顺序开阀",
+    "action": "按实际流通截面积和分流比比较，仅把直圆管结果当作初筛。",
+    "reject": "将熔指当作体积射速，或将阀针环隙当成满开圆口",
+    "check": "q=1000Qf mm³/s。圆口速度=4q/(πd²) mm/s，表观剪切率=32q/(πd³) s⁻¹。分段校核单开和双开。",
+    "page": "05-浇口速度.md",
+    "source": "https://s3.amazonaws.com/static.entecpolymers.com/v3/uploads/Machine-Sizing-Process-Development-RGB.pdf#page=3"
+  },
+  {
+    "id": "P06",
+    "title": "如何识别熔接和末端困气",
+    "when": "格栅、薄桥、深筋或多点交汇",
+    "action": "对照同开、顺序开和移口方案，尤其检查孔后汇合、前窗下沿与远离分型面的封闭气团。沿排气路径画到模外。",
+    "reject": "排气在先满端或出口被压板堵住，熔接落于承力区",
+    "check": "用分阶段短射和实测交汇区对照，核实排气可清理，按功能标准验证强度",
+    "page": "06-熔接与排气.md",
+    "source": "https://help.autodesk.com/view/MFIA/2026/ENU/?guid=MoldflowInsight_CLC_Results_Fill_or_flow_results_Weld_and_meld_lines_result_html"
+  },
+  {
+    "id": "P07",
+    "title": "不同牌号的流动、速度与压力含义",
+    "when": "选料、试料和同族替代",
+    "action": "按原表区分熔体与模壁温度、流动试验与制样速度、塑化背压与保压。",
+    "reject": "把标准试片的注射速度复制到量产或把压力百分比当绝对压力",
+    "check": "逐个量对照试验条件，分开记录液压、料筒、背压、保压与局部型腔压力，禁止以峰值压力代替平均腔压",
+    "page": "07-材料与压力.md",
+    "source": "https://solutions.covestro.com/en/products/bayblend/bayblend-t65-xf_000000000006563805?SelectedCountry=US"
+  },
+  {
+    "id": "P08",
+    "title": "冷却回路和风险测点一起设计",
+    "when": "深芯、薄壁远端或孤立厚区",
+    "action": "标回路编号和热斑，验证充填问题时分离后续保压影响。按模次与穴号记录短射样和全周期件。",
+    "reject": "用一张终态彩色图替代试验，或图上水道只有中心线",
+    "check": "分路验孔、测漏、测流与温差，按同工况复测热点处尺寸和取件变形",
+    "page": "08-冷却与取样.md",
+    "source": "https://help.autodesk.com/view/MFC/2025/ENU/?guid=MoldflowComm_CLC_Results_Cool_analysis_results_Temperature_mold_result_html"
+  },
+  {
+    "id": "P09",
+    "title": "冷流道和热流道按合格件比成本",
+    "when": "订单量、自动化程度或流道方案有变化",
+    "action": "分开一次性投入、每模料费机时和每件追加工序。对材料、良率和停机做低中高三档情景。",
+    "reject": "回料禁用仍全额抵扣，或用理论峰值当有效产能",
+    "check": "每模变动费÷每模合格产出，加每合格件后处理。增量固定费÷正的单位净节约，向上取整。节约非正时无该类回本点。",
+    "page": "09-成本与产能.md",
+    "source": "https://www.protolabs.com/resources/design-tips/11-tips-to-reduce-injection-molding-costs/"
+  },
+  {
+    "id": "P10",
+    "title": "二次加工前先分开成品图与毛坯图",
+    "when": "侧孔、窄槽或倒扣需要昂贵机构",
+    "action": "比较一次成型与留出加工余量两条路线。按基准对齐成品与毛坯，保留去料体。",
+    "reject": "去料方案仍有成品缺料，或毛坯厚度集中导致内部空洞与变形",
+    "check": "成品减毛坯查缺料，毛坯减成品得去料体。检查公差包络、填充、冷却、脱模、后加工分别是否成立",
+    "page": "10-毛坯与成品.md",
+    "source": "https://www.protolabs.com/en-gb/services/secondary-services/post-injection-moulding-part-drilling-tapping/"
+  },
+  {
+    "id": "P11",
+    "title": "内槽能否后铣，必须看完整刀具轨迹",
+    "when": "薄环、深孔或内斜槽需要后加工",
+    "action": "同时设计装夹基准、支承位置、刀刃与刀杆可达性。设定松夹后的复测工况。",
+    "reject": "刀尖能够到而刀柄碰撞，或夹紧合格、卸夹失圆",
+    "check": "对进刀、加工、退刀扫掠，复查切入成品与剩余料。按受控状态测圆度和功能",
+    "page": "11-刀具与装夹.md",
+    "source": "https://www.mcam.com/en/support/machinists-toolkit"
+  },
+  {
+    "id": "P12",
+    "title": "嵌件模内放还是成型后再装",
+    "when": "铜螺母、耐磨套或局部刚性要求",
+    "action": "比较模内定位包覆、后装热熔或超声安装，确认材料兼容与实际用途。",
+    "reject": "模内嵌件在注射时偏移，后装引起柱裂或外观压印",
+    "check": "按公差极限比装入、封胶或位移，验证截面、热循环、拔出及锁附能力",
+    "page": "12-嵌件与二次装配.md",
+    "source": "https://www.protolabs.com/resources/design-tips/mechanical-fastening/"
+  }
+]

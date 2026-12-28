@@ -1,0 +1,192 @@
+[
+  {
+    "id": "S01",
+    "title": "区分碰穿与插穿",
+    "when": "孔或卡钩沿主开模方向有钢料通路",
+    "action": "划分端面接触区、滑动封胶区和成型区",
+    "reject": "凸台退路被钩尖阻断或端面无承托",
+    "check": "UG 剖切并沿开模轴移动两半模，核对封胶边界和退出路径",
+    "page": "01-shutoff.md",
+    "source": "https://www.protolabs.com/resources/design-tips/incorporating-shut-offs-in-injection-molding-design/"
+  },
+  {
+    "id": "S02",
+    "title": "核对侧窗封胶角",
+    "when": "计划把封闭侧窗分给两半模成型",
+    "action": "按壁厚与窗高构造斜封面，分开标注壁角和封胶角",
+    "reject": "上下窗沿重叠遮挡，或只量了产品壁角",
+    "check": "沿开模轴观察两条窗边，在最不利剖面量实际封胶角",
+    "page": "01-shutoff.md",
+    "source": "https://www.protolabs.com/resources/design-tips/eliminating-side-actions-with-draft/"
+  },
+  {
+    "id": "S03",
+    "title": "确认长孔能否断壁",
+    "when": "计划用交错插穿替代侧向长芯",
+    "action": "标出拟去掉的孔壁并确认轴的承托需求",
+    "reject": "要求完整连续孔壁或未经允许改变功能面",
+    "check": "剖视交错槽，逐段核对剩余支承和各段脱模方向",
+    "page": "01-shutoff.md",
+    "source": "https://www.protolabs.com/en-gb/resources/guides-and-trend-reports/designing-for-mouldability-volume-2/"
+  },
+  {
+    "id": "S04",
+    "title": "核算侧抽有效行程",
+    "when": "侧向孔芯或外扣由斜导柱驱动",
+    "action": "沿抽芯轴求退出产品顶出包络的距离，再核有效驱动开距",
+    "reject": "把全开距算作有效驱动，或抽尽时仍挡住产品",
+    "check": "UG 同时检查导柱脱离位、最小退位和产品顶出包络",
+    "page": "02-slide.md",
+    "source": "https://www.protolabs.com/resources/design-tips/6-ways-to-achieve-undercut-success-in-molded-parts/"
+  },
+  {
+    "id": "S05",
+    "title": "分开审核滑块保持和锁紧",
+    "when": "斜导柱离孔后滑块须停在后位",
+    "action": "按重力方位和重量核后位保持，按成型载荷核前位锁紧",
+    "reject": "无后位保持依据或用导柱独自承压",
+    "check": "复核退位时顶出通路、回程入孔和闭模支承接触",
+    "page": "02-slide.md",
+    "source": "https://www.dme.net/SlideRetainer.html"
+  },
+  {
+    "id": "S06",
+    "title": "按相对运动验斜顶",
+    "when": "局部内扣计划随顶出脱离",
+    "action": "平底直导向用顶出行程乘斜角正切初算，再扣除产品同向移动",
+    "reject": "使用斜底座仍套用平底公式，或脱扣前撞邻筋",
+    "check": "UG 以产品为参照跟踪扣尖、斜顶头和底座的全过程",
+    "page": "03-lifter.md",
+    "source": "https://www.dme.net/wp-content/uploads/TechnicalGuides/Vectorform-Lifter-System-Design-Assembly-Guide.pdf"
+  },
+  {
+    "id": "S07",
+    "title": "复核斜顶导向与承载",
+    "when": "斜顶较长、并排布置或脱模阻力较大",
+    "action": "复核导向位置、底座行程、销承载和头部锁紧支承",
+    "reject": "仅凭系列允许角度判断可生产",
+    "check": "剖查最大顶出位导向和回程干涉，核对对应型号载荷资料",
+    "page": "03-lifter.md",
+    "source": "https://www.dme.net/wp-content/uploads/TechnicalGuides/Vectorform-Lifter-System-Design-Assembly-Guide.pdf"
+  },
+  {
+    "id": "S08",
+    "title": "用导程核内牙旋退圈数",
+    "when": "连续内牙拟用旋退芯子",
+    "action": "确认旋向、头数和导程，以有效牙长除导程并核机构余量",
+    "reject": "牙距与导程混用或没有制件止转",
+    "check": "UG 联动转角与轴向相对位移，检查首末牙并复核驱动行程",
+    "page": "04-unscrew.md",
+    "source": "https://www.dme.net/wp-content/uploads/InstallationInstructions/HUD-Application-Guide.pdf"
+  },
+  {
+    "id": "S09",
+    "title": "分清脱牙和脱芯",
+    "when": "旋退后还有一段光芯包在盖内",
+    "action": "区分最后一牙脱开位和推板完全送出位",
+    "reject": "末牙未退出就独立强推，或推板余程不足",
+    "check": "剖查牙段和盖口重叠，量推板剩余有效行程",
+    "page": "04-unscrew.md",
+    "source": "https://www.dme.net/wp-content/uploads/InstallationInstructions/HUD-Application-Guide.pdf"
+  },
+  {
+    "id": "S10",
+    "title": "沿轴分型复查外牙",
+    "when": "外螺纹轴线可置于分型面",
+    "action": "逐瓣检验真实牙形的径向退出及接缝位置",
+    "reject": "仅检查螺纹大径或自行截牙",
+    "check": "剖切起牙和接缝交点，逐瓣扫查牙侧干涉",
+    "page": "05-split-thread.md",
+    "source": "https://www.protolabs.com/resources/design-tips/molded-threads-and-how-to-design-them/"
+  },
+  {
+    "id": "S11",
+    "title": "确认外牙接缝的功能影响",
+    "when": "对开成型的螺纹有错台或飞边风险",
+    "action": "核对完整牙段、接缝和配合件的许可条件",
+    "reject": "拟缺牙或接缝穿过受限区域且无功能确认",
+    "check": "UG 用配合件核旋入过程，试模后复测接缝与旋合",
+    "page": "05-split-thread.md",
+    "source": "https://www.protolabs.com/resources/design-tips/molded-threads-and-how-to-design-them/"
+  },
+  {
+    "id": "S12",
+    "title": "按牙形连续性选缩芯",
+    "when": "内环或内牙拟用分瓣缩芯",
+    "action": "先标明整周连续性要求，再筛选芯瓣与固定刃结构",
+    "reject": "要求连续全牙却选 DME MiniCore",
+    "check": "UG 展开圆周标出固定刃中断位置并对照功能区",
+    "page": "06-collapse.md",
+    "source": "https://www.dme.net/wp-content/uploads/2019/12/Collapsible_Cores-brochure_EN.pdf"
+  },
+  {
+    "id": "S13",
+    "title": "逐截面审核单边缩量",
+    "when": "倒扣沿轴向分布或离芯前端较远",
+    "action": "逐段比较所需单边缩量与型号在该位置的允许值",
+    "reject": "用直径缩量代替单边量，或整段套前端值",
+    "check": "核对收缩轮廓、端面倒扣和全部芯瓣脱开后的推件通路",
+    "page": "06-collapse.md",
+    "source": "https://www.dme.net/wp-content/uploads/2019/12/Collapsible_Cores-brochure_EN.pdf"
+  },
+  {
+    "id": "S14",
+    "title": "识别强脱死钩",
+    "when": "内唇拟沿轴向弹性强脱",
+    "action": "确认脱模侧有缓坡或圆弧，先解除外侧约束",
+    "reject": "反向锐钩、外圈仍抱紧或背筋阻止扩张",
+    "check": "UG 剖切越障段、最厚筋和受限壁，标注所需位移与可用空间",
+    "page": "07-bumpoff.md",
+    "source": "https://www.protolabs.com/resources/design-tips/creating-complex-undercuts-with-bumpoffs/"
+  },
+  {
+    "id": "S15",
+    "title": "核实强脱材料与回弹",
+    "when": "小倒扣具备几何退让条件",
+    "action": "取得具体牌号、填料和脱模温度下的变形依据，安排试模复检",
+    "reject": "仅凭树脂大类或刚体碰撞判断合格",
+    "check": "记录顶出受力区、白化、裂口、回弹尺寸及保持力",
+    "page": "07-bumpoff.md",
+    "source": "https://www.protolabs.com/resources/design-tips/6-ways-to-achieve-undercut-success-in-molded-parts/"
+  },
+  {
+    "id": "S16",
+    "title": "先退相向倒扣再抽主座",
+    "when": "同侧成型块被两处相向倒扣锁住",
+    "action": "让内件先收，等两处均脱开再驱动主座整体退",
+    "reject": "任一扣未脱开主座已启动",
+    "check": "UG 在延时切换前后分别量左右扣尖净空和条形孔余程",
+    "page": "08-two-stage.md",
+    "source": "https://patentimages.storage.googleapis.com/d3/19/d9/a8f81a6325e1fc/CN119408080B.pdf"
+  },
+  {
+    "id": "S17",
+    "title": "验证两段抽芯反向复位",
+    "when": "主座和子镶件分阶段运动",
+    "action": "核对顶出复位、主座回位、内件展开和成型端封胶",
+    "reject": "子镶件提前展开、限位撞底或成型端不能齐平",
+    "check": "反向走完整行程，逐项核对限位销、导槽和成型面",
+    "page": "08-two-stage.md",
+    "source": "https://patentimages.storage.googleapis.com/d3/19/d9/a8f81a6325e1fc/CN119408080B.pdf"
+  },
+  {
+    "id": "S18",
+    "title": "双色首开保留侧芯",
+    "when": "首射件转位时仍靠侧芯支承倒扣",
+    "action": "分别定义首开保持、转位、二次锁紧和二开抽芯",
+    "reject": "照搬单色模首次开模即抽走侧芯",
+    "check": "UG 对照两工位凸轮动作和锁销触发时刻",
+    "page": "09-two-color.md",
+    "source": "https://us.misumi-ec.com/pdf/mold/us_12e_mo647.pdf"
+  },
+  {
+    "id": "S19",
+    "title": "查双色转位包络",
+    "when": "首射件和滑块随动模转位",
+    "action": "按真实开距、轴线和分度角检查随转组件",
+    "reject": "仅验起止姿态或借用其他机台转角",
+    "check": "扫查完整转位路径并记录与固定件最小间距",
+    "page": "09-two-color.md",
+    "source": "https://us.misumi-ec.com/pdf/mold/us_12e_mo647.pdf"
+  }
+]

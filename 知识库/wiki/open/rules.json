@@ -1,0 +1,122 @@
+[
+  {
+    "id": "K01",
+    "title": "主分型先定留模侧",
+    "when": "外壳开口可沿一主方向释放，内筋包住主芯",
+    "action": "以芯侧留件为假设。闭合、拉开、顶出三个剖面都标产品、料柄与钢件归属。",
+    "reject": "外侧反扣或定模纹面更易抱紧，产品可能跳边。",
+    "check": "撤掉非运动参考体，按各自方向做倒扣和全行程检查，试模记录实际留模侧。",
+    "page": "01-两板与浇口.md",
+    "source": "https://www.misumi-techcentral.com/tt/en/mold/2010/04/038-mold-base.html"
+  },
+  {
+    "id": "K02",
+    "title": "料柄有独立去向",
+    "when": "冷流道边浇口可留在允许修剪的位置",
+    "action": "落实拉料、冷料容纳、流道顶针、夹取姿态和剪口治具。",
+    "reject": "只画制品顶针，流道仍挂在定模或夹爪无法同时取出。",
+    "check": "分别跟踪制品与冷料，查顶出时序、残痕、料重和下一次合模前空腔。",
+    "page": "01-两板与浇口.md",
+    "source": "https://www.dme.net/moldbase/"
+  },
+  {
+    "id": "K03",
+    "title": "先冻结开模顺序图",
+    "when": "冷料道置于产品主分型面之外，需自动分离点浇口",
+    "action": "列主分型、断浇口与料板脱料的各自行程。为每段写明主动件、保持件、止动件与下一动作条件。",
+    "reject": "只给爆炸图，或各板都可自由先开，断口受力路径不确定。",
+    "check": "在 UG 逐段移动，检查拉杆、限位、导向剩余量和料柄状态。开模次序还需按实物验证。",
+    "page": "02-三板顺序.md",
+    "source": "https://www.liang-long.com/news_detail?cid=2&lang=en"
+  },
+  {
+    "id": "K04",
+    "title": "把流道取出算入开距",
+    "when": "制品外形能取出，但后方料柄可能悬挂",
+    "action": "按同一机台坐标计算各时刻两安装面总距，分别校核每个取件窗口。",
+    "reject": "只验产品高度，或把并行动作的行程不分时序直接求和。",
+    "check": "比实际模厚下可达净距，检查机械手和料柄的完整扫掠，复位前校验无残留。",
+    "page": "02-三板顺序.md",
+    "source": "https://www.dme.net/Pages/T-SERIES-MOLD-BASE.php"
+  },
+  {
+    "id": "K05",
+    "title": "倒装先找顶出动力",
+    "when": "外侧禁痕且常规浇口不可行",
+    "action": "画型芯侧浇道、制品留置、定模侧顶出或替代剥离机构。",
+    "reject": "习惯性沿用动模顶杆位置，实际没有传力路径。",
+    "check": "主剖显示动力起点和受力终点，检查定模侧管线、检修与回位证据。",
+    "page": "03-倒装与留模.md",
+    "source": "https://www.precisionmoldedplastics.com/blog/reverse-injection-mold/"
+  },
+  {
+    "id": "K06",
+    "title": "避免双侧同时抱件",
+    "when": "内筋、深纹与斜扣对两侧产生不同抱紧趋势",
+    "action": "记录计划留件的一侧，比较局部拔模、纹面和脱离顺序。",
+    "reject": "只能通过无限增加顶出力解释脱模。",
+    "check": "核对试样拉痕、顶白与实际留件侧，确认冷热状态下都可重复。",
+    "page": "03-倒装与留模.md",
+    "source": "https://www.protolabs.com/resources/design-tips/using-ejector-pins-properly-on-molded-parts/"
+  },
+  {
+    "id": "K07",
+    "title": "叠层须核中间承托",
+    "when": "已知稳定需求，单层投影或模板空间接近边界",
+    "action": "列每层压力与受力路径、中心层同步、供料、导向、设备承载及取件行程。",
+    "reject": "只把单层总装镜像，未核中心偏载、喷嘴接口或开距。",
+    "check": "对最高压力和不平衡工况做力学校核。逐层检查取件、水路拖链和回程。",
+    "page": "04-叠层与多腔.md",
+    "source": "https://www.husky.co/en/resources/blog/flexible-stack-molding-packaging-systems/"
+  },
+  {
+    "id": "K08",
+    "title": "按层按穴验收",
+    "when": "层间压力损失、温度或机械手节拍不同",
+    "action": "每层记录末端压力、重量、脱模时间和外观，并保留穴号。",
+    "reject": "用平均件重代替所有层同时达标。",
+    "check": "分层分穴短射和稳态样本对照，若一层落后先隔离供料、温控和动作因素。",
+    "page": "04-叠层与多腔.md",
+    "source": "https://help.autodesk.com/view/MFC/2025/ENU/?guid=MoldflowComm_CLC_Analyses_analysis_sequences_Runner_Balance_analysis_Runner_balancing_html"
+  },
+  {
+    "id": "K09",
+    "title": "先淘汰再比价",
+    "when": "企业有多个批准模架系列和不同库存",
+    "action": "将可用开框、承力、侧抽空间、顶出、模厚和机台接口逐项核对，保留每次淘汰原因。",
+    "reject": "凭产品外接矩形直接选最小、最便宜的模架。",
+    "check": "引用版本和标准件号，回读镶件边界、孔系余量和安装尺寸，缺项保持待核。",
+    "page": "05-快换与标准模架.md",
+    "source": "https://www.hasco.com/en_US/K%20standard%20parts/Moulding%20systems/Quick-change%20mould%20system/p/K3500_b1xl1xs1xs2_Mat%231"
+  },
+  {
+    "id": "K10",
+    "title": "快换保留共同接口",
+    "when": "多款小批塑件计划共用母架",
+    "action": "冻结定位、防错、热膨胀方向、封胶、冷却快接和顶出回程。",
+    "reject": "新款滑块侵入导柱，或者更换时存在水路错接及顶针错配。",
+    "check": "按最大件和最小件各做装配与拆出检查，换型后重新首件。",
+    "page": "05-快换与标准模架.md",
+    "source": "https://www.misumi-techcentral.com/tt/en/mold/2010/04/038-mold-base.html"
+  },
+  {
+    "id": "K11",
+    "title": "薄壁件分散顶出",
+    "when": "存在连续可承力口缘，针痕不可接受",
+    "action": "比较推板、推块和局部顶针，核导向、间隙、防偏与排气。",
+    "reject": "口沿本身是密封刃或装配尺寸，容易翻边。",
+    "check": "绘制接触带，核顶出初段、离芯瞬间和取件姿态。试样量圆度与白化。",
+    "page": "06-推板与分段顶出.md",
+    "source": "https://www.misumi-techcentral.com/tt/en/mold/2013/02/141-ejecting-stripper-plate-structure.html"
+  },
+  {
+    "id": "K12",
+    "title": "分段分离与受控回位",
+    "when": "单段脱芯后仍需释放局部包紧或料柄",
+    "action": "明确先行和后行件、切换位置、下一段的支承以及逆向复位。",
+    "reject": "首段未解除约束，后段直接拉扯制品，或合模时机构尚未回原点。",
+    "check": "用动作表复核切换前后和中途停机状态，异常时禁止自动继续。",
+    "page": "06-推板与分段顶出.md",
+    "source": "https://www.misumi-techcentral.com/tt/en/mold/2013/02/142-two-stage-ejecting-structure.html"
+  }
+]
