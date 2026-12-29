@@ -22,17 +22,67 @@ section{padding:74px 0}h2{font-size:clamp(27px,3vw,40px);margin:15px 0}p{max-wid
 #join{background:var(--ink);color:white}#join p{color:#c4d6e0;max-width:780px}footer{background:var(--deep);color:#b6c7d0;font-size:14px;padding:29px 0}
 @media(max-width:850px){.bar{height:auto;flex-wrap:wrap;gap:15px;padding:16px 0}.brand{font-size:17px}.brand svg{width:25px}nav{font-size:13px;gap:8px 14px;flex-wrap:wrap}.brand{white-space:nowrap}.split{grid-template-columns:1fr;padding:38px 0;gap:40px}.cover{width:min(96%,480px);margin-bottom:15px}.metrics{gap:14px;flex-wrap:wrap}.metrics b{font-size:18px}.btn{padding:9px 16px;font-size:15px}.box{padding:20px}.row{align-items:flex-start;flex-direction:column;gap:18px}#measures{grid-template-columns:1fr;gap:18px;padding:18px 0}#measures b{font-size:23px;display:inline;margin-left:15px}.body p{grid-template-columns:1fr}.body{padding:4px 16px 20px}section{padding:46px 0}summary{padding:14px 15px}summary span{display:block}.actions{margin:22px 0 0}.saying{font-size:16px}h1{font-size:clamp(33px,9vw,48px)}.search button{padding:8px 15px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(min-width:851px) and (max-width:1100px){.split{grid-template-columns:1.18fr 1fr}.intro{font-size:15px}.metrics{gap:14px}.btn{padding:9px 13px;font-size:14px}}@media(orientation:landscape) and (max-height:590px) and (min-width:650px){.split{display:grid;grid-template-columns:1.2fr 1fr;padding:25px 0;gap:18px}.bar{min-height:56px;height:auto;padding:10px 0}.cover{width:100%;margin:0}.hero h1{font-size:3.9vw;margin:10px 0}.hero .intro{font-size:14px;line-height:1.6}.saying{font-size:14px;margin-top:10px}.metrics{display:none}.btn{padding:7px 11px;min-height:36px;font-size:13px}.actions{margin-top:14px}.eyebrow{font-size:11px;letter-spacing:1px}}</style>
+<link rel="stylesheet" href="study.css">
 </head><body>
-<header><div class="wrap bar"><a href="#top" class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M2 3H34V14H23V10H13V14H2Z M2 22H13V26H23V22H34V33H2Z" fill="#70e7d2"/><path d="M14 13H22V23H14Z" fill="#ff8235"/></svg>AI 模具设计助手</a><nav><a href="cases.html">看案例</a><a data-path="上手/UG与MCP接入.md" href="../上手/UG与MCP接入.md">接 UG</a><a data-path="上手/让AI接手.md" href="../上手/让AI接手.md">AI 上手</a><a href="#try">试一单</a><a href="#find">查规则</a><a href="#join">一起改</a><a href="https://github.com/498600589-byte/mold-design-agent">GitHub ↗</a></nav></div></header>
+<header><div class="wrap bar"><a href="#top" class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M2 3H34V14H23V10H13V14H2Z M2 22H13V26H23V22H34V33H2Z" fill="#70e7d2"/><path d="M14 13H22V23H14Z" fill="#ff8235"/></svg>AI 模具设计助手</a><nav><a href="#learning" class="studyNav">学习日志</a><a href="cases.html">看案例</a><a data-path="上手/UG与MCP接入.md" href="../上手/UG与MCP接入.md">接 UG</a><a data-path="上手/让AI接手.md" href="../上手/让AI接手.md">AI 上手</a><a href="#try">试一单</a><a href="#find">查规则</a><a href="#join">一起改</a><a href="https://github.com/498600589-byte/mold-design-agent">GitHub ↗</a></nav></div></header>
 <main id="top"><div class="hero"><div class="wrap split"><div>
-<div class="eyebrow">注塑模具　/　非商业共创版　0.1.2</div>
+<div class="eyebrow">注塑模具　/　非商业共创版　/　12.29 更新</div>
 <h1>让 AI 多查一遍，<br>让工程师<em>少返一次工。</em></h1>
 <p class="intro">图纸改了三版，还记得客户最早说的禁区吗？<br>让 AI 查记录、核尺寸、找漏项，把时间留给工程师做判断。</p>
 <div class="saying">欢迎来试，也欢迎指出哪一步做不出来。</div>
-<div class="actions"><a class="btn primary" href="cases.html">看三组案例 →</a><a class="btn" href="#try">试一单 ↓</a><a class="btn" href="https://github.com/498600589-byte/mold-design-agent/archive/refs/heads/main.zip">下载非商业版</a></div>
+<div class="actions"><a class="btn primary" href="#learning">看 51 件学习日志 ↓</a><a class="btn" href="cases.html">看三组案例</a><a class="btn" href="https://github.com/498600589-byte/mold-design-agent/archive/refs/heads/main.zip">下载非商业版</a></div>
 <div class="metrics"><span><b>60</b> 篇专题</span><span><b id="total">121</b> 条规则</span><span><b>16</b> 张空表</span></div>
 </div><a href="structure.svg" class="cover" aria-label="查看模架分层示意"><img src="structure.svg" width="622" height="574" style="height:auto" alt="模架分层示意，展示前后模与顶出组件"></a>
 </div></div>
+<section id="learning" aria-labelledby="learning-title"><div class="wrap">
+<div class="eyebrow">学习日志　/　2026.12.29</div>
+<h2 id="learning-title">芯子已经退开，上模怎么还会撞？</h2>
+<p>双耳折板换了一个开模方向。长槽芯退 20 mm 已经离开塑件，上模再走 1 mm，两块钢仍有重叠。下次除了查脱扣，还要查下一块钢走过的空间，连取件和复位一起验。</p>
+<div class="studyFacts">
+<div><b>51 件</b>逐件对照成型钢，只有双耳折板另做了教学模架。</div>
+<div><b>89.0 分</b>我方五项几何均分。29 件五项通过，12 件算法分歧，9 件体积差超限，1 件开模重叠。</div>
+<div><b>50% 覆盖</b>整批 30 项设计工作中有 15 项能举例。两组旧件复做持平，陌生件能力仍未评。</div>
+</div>
+<div class="studyPanel" hidden id="studyPanel">
+ <div class="studyChoice"><div><h3>六项学习内容</h3><p>选一件产品，再点图上的方向看具体记录。</p></div>
+ <div class="studySelect"><label for="studyPart">查看范围</label><select id="studyPart"></select></div></div>
+ <div class="studyGrid">
+  <div class="studyLeft">
+   <div id="studyRadar"><svg viewBox="0 0 340 280" aria-hidden="true" id="webChart"></svg><div id="studyAxes" role="group" aria-label="选择学习方向"></div></div>
+   <div class="studyRule" id="studySummary"></div>
+   <p class="studyHint">0% 表示还没有完成项。横杠表示未采用，不计入分母。</p>
+  </div>
+  <div class="studyRight" aria-live="polite" aria-atomic="true">
+    <div id="studyGeo"></div><h3 id="studyTitle"></h3>
+    <p id="studyFocus"></p>
+    <ul id="studyChecks"></ul>
+    <p id="studyCaveat"></p>
+  </div>
+ </div>
+</div>
+<p class="studyLinks"><a class="link" href="../知识库/wiki/整模设计/31-开模学习日志-2026-12-29.md" data-path="知识库/wiki/整模设计/31-开模学习日志-2026-12-29.md">完整学习日志 ↗</a>
+<a class="link" href="../案例/成型钢对照.md" data-path="案例/成型钢对照.md">查 51 件分模差异 ↗</a>
+<a class="link" href="../案例/成型钢对照.csv" data-path="案例/成型钢对照.csv">查看逐件数据表 ↗</a></p>
+<div class="lessonFlow">
+<div><h3>经验怎样留给下一件</h3>
+<ol>
+<li><b>对照两套拆法</b>　先存我方方案，再查参考。标出具体哪张面换了成型钢。原模缺少动作记录，退让顺序只作推演。</li>
+<li><b>写回 Wiki</b>　保留选择理由、失败条件、改动和复验。双耳折板的取件方法可以复查，换产品要重新算距离。</li>
+<li><b>写入本体</b>　把长槽、芯子、上模、退出顺序和验证结果连起来。改槽宽时，能找到需要重验的面和动作。<a class="link" href="../案例/长槽芯退让关系.json" data-path="案例/长槽芯退让关系.json">看关系示例 ↗</a></li>
+<li><b>用陌生件验证</b>　先封存参考答案，再对比两组能否减少漏判、有没有引入新错。持平继续观察，新出现关键漏判就停用并查因。</li>
+</ol></div>
+<div class="studyPlan"><div>12 月 30 日　·　北京时间</div><h3>拟从早上八点开始，每小时查一项</h3>
+<dl>
+<dt>08:00</dt><dd>分型与倒扣　找出挡住退路的面</dd>
+<dt>09:00</dt><dd>行位　查抽芯顺序和钢件避让</dd>
+<dt>10:00</dt><dd>斜顶　验证侧移、顶程与回位</dd>
+<dt>11:00</dt><dd>顶出　比较针位与取件路径</dd>
+<dt>12:00</dt><dd>进胶　改变外观要求，比较浇口</dd>
+<dt>13:00</dt><dd>水路　换浇口位置，重查冷却回路</dd>
+<dt>14:00 起</dt><dd>按小时补验薄弱项，整理反例</dd>
+</dl><p>这是学习计划，尚未启动定时任务。每轮拟留下原判断、差异、修改和复核结果。</p></div>
+</div>
+</div></section>
 <section class="wrap" id="try"><div class="eyebrow">01　/　先看一笔能算清的账</div>
 <h2>同一副模具，换台机还能用吗？</h2><p>模厚 320 mm，需要开模 260 mm。切换工厂，看看机台允许的尺寸够不够。这里使用两家虚拟工厂的机 01，集中比较三个条件。</p>
 <div class="box"><div class="row"><div class="caps">演示护线盒　/　一模两穴</div><div class="tabs"><button id="a" aria-pressed="false">甲厂</button><button id="b" aria-pressed="true">乙厂</button></div></div>
@@ -46,4 +96,5 @@ section{padding:74px 0}h2{font-size:clamp(27px,3vw,40px);margin:15px 0}p{max-wid
 <div class="actions"><a class="btn primary" href="https://github.com/498600589-byte/mold-design-agent/issues/new?template=case.yml">我有一个反例</a><a class="btn" href="https://github.com/498600589-byte/mold-design-agent/issues/new?template=idea.yml">我有一个建议</a><a class="btn" data-path="CONTRIBUTING.md" href="../CONTRIBUTING.md">怎样贡献案例</a></div><p class="small" style="margin-top:22px">仅限非商业学习与共创，禁止商用和修改主架构。欢迎提交允许公开的案例与证据。<a data-path="LICENSE" href="../LICENSE">查看许可</a> · <a data-path="上手/主架构与共创边界.md" href="../上手/主架构与共创边界.md">共创边界</a></p>
 </div></section></main>
 <footer><div class="wrap row"><span>AI 模具设计助手　·　限非商业使用　·　主架构由项目方维护</span><span>仅供工程评审，现场放行由授权工程师确认。</span></div></footer>
-<script src="rules.js"></script><script src="app.js"></script></body></html>
+<script src="rules.js"></script><script src="app.js"></script>
+<script src="study-data.js"></script><script src="study.js"></script></body></html>

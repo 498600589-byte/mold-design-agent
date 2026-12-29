@@ -1,0 +1,66 @@
+.studyNav{color:var(--mint);font-weight:bold}
+#learning{background:#edf3f3;scroll-margin-top:-10px;padding:56px 0}
+#learning h3{font-size:21px;line-height:1.45}
+.studyFacts,.lessonFlow,.studyGrid{display:grid;gap:32px}
+.studyFacts{grid-template-columns:repeat(3,1fr);margin:28px 0;font-size:15px;line-height:1.65;color:var(--dim)}
+.studyFacts div{border-top:1px solid #a5bcbe;padding-top:12px}
+.studyFacts b{display:block;color:#075b52;font:700 27px/1.5 system-ui,sans-serif;margin-bottom:5px}
+.studyPanel{border-radius:16px;background:white;border:1px solid #d0dfe1;padding:26px 32px}
+.studyChoice,.studySelect,.studyLinks{display:flex;align-items:center;gap:14px}
+.studyChoice{justify-content:space-between;padding-bottom:18px;border-bottom:1px solid #dfe8e8}
+.studyChoice p{font-size:14px}
+.studySelect{min-width:0;width:min(47%,495px)}
+.studySelect label{white-space:nowrap;font-size:14px;color:#486172}
+.studySelect select{width:100%;min-width:0;padding:11px 8px;border:1px solid #8ca9ae;border-radius:6px;font:inherit;color:#112c3c;font-size:15px;background:#f6fafa;text-overflow:ellipsis}
+.studySelect select:focus-visible{outline:3px solid #ff9644}
+.studyGrid{grid-template-columns:1fr 1.15fr;align-items:center;padding-top:22px}
+.studyLeft{min-width:0;text-align:center}
+#studyRadar{position:relative;width:min(100%,388px);aspect-ratio:340/280;margin:auto}
+#webChart{display:block;width:100%;height:100%}
+#studyAxes button{position:absolute;transform:translate(-50%,-50%);color:#005e54;background:white;border:1px solid #b2d0cf;border-radius:9px;padding:6px 10px;line-height:1.5;white-space:nowrap;min-width:56px;font-size:14px}
+#studyAxes button b{font:700 15px/1.4 system-ui,sans-serif;display:block}
+#studyAxes button:hover{border-color:#004b46}
+#studyAxes button[aria-pressed=true]{background:#006658;color:white;border-color:#006658}
+.studyRule{font-weight:700;margin-top:13px;line-height:1.5}
+.studyHint,#studyCaveat{font-size:13px;line-height:1.6}
+.studyHint{margin:6px auto 0}
+.studyRight{background:#f3f7f7;border-radius:10px;padding:22px 25px;min-height:360px;min-width:0}
+#studyGeo{color:#476575;font-size:14px;margin-bottom:10px}
+#studyFocus{font-size:15px}
+#studyChecks{list-style:none;padding:0;margin:12px 0;border-top:1px solid #d8e3e5}
+#studyChecks li{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #d8e3e5;font-size:15px;padding:6px 0;gap:12px}
+#studyChecks b{font-size:13px;white-space:nowrap;font-weight:600;color:#506271}
+#studyChecks .recorded{color:#006658}
+#studyChecks .missing{color:#994319}
+.studyLinks{flex-wrap:wrap;gap:8px 24px;margin:16px 0 38px;font-size:15px}
+.lessonFlow{grid-template-columns:1.1fr 1fr;align-items:start}
+.lessonFlow ol{padding-left:1.25em;color:#344f5d;margin-bottom:0}
+.lessonFlow li{margin-top:16px}
+.lessonFlow li::marker,.lessonFlow b{color:#064f49;font-weight:700}
+.studyPlan{padding:26px 30px;border-radius:14px;background:#08223a;color:white}
+.studyPlan>div{color:#76dfd1;font-size:14px;margin-bottom:7px}
+.studyPlan dl{display:grid;grid-template-columns:5em 1fr;font-size:15px;row-gap:6px}
+.studyPlan dt{font-variant-numeric:tabular-nums;color:#94e9da}
+.studyPlan dd{margin:0}
+.studyPlan p{font-size:14px;line-height:1.6;border-top:1px solid #30516c;color:#d1dde7;padding-top:14px}
+@media(min-width:851px) and (max-width:1020px){.bar nav{gap:10px;font-size:13px}.bar .brand{font-size:17px}}
+@media(max-width:930px){
+ .studyPanel{padding:20px}.studyGrid,.lessonFlow{gap:18px}.studyRight{padding:18px}
+ .studyPlan{padding:20px}.studyFacts{gap:18px}
+}
+@media(max-width:800px){
+ .studyGrid,.lessonFlow,.studyFacts{grid-template-columns:1fr}
+ .studyFacts{gap:12px}.studyFacts div{display:grid;grid-template-columns:105px 1fr;gap:8px}
+ .studyFacts b{font-size:19px}.studyChoice{align-items:stretch;flex-direction:column}.studySelect{width:100%}
+ .studyRight{min-height:0}.studyGrid{padding-top:14px}.studyLeft{padding-top:5px}
+ .studyPlan{margin-top:7px}.studyLinks{margin-bottom:28px}#learning{padding:42px 0}
+}
+@media(max-width:500px){
+ .studyPanel{padding:16px 11px}.studyChoice,.studySelect{gap:8px}
+ .studyRight{padding:13px}.studyFacts div{grid-template-columns:92px 1fr}
+ .studyFacts b{font-size:17px}.studySelect select{font-size:14px}
+ #studyAxes button{padding:3px 5px;min-width:44px;font-size:12px}#studyAxes button b{font-size:13px}
+ .studyPlan{padding:18px 15px}.studyPlan dl{font-size:14px;grid-template-columns:4.75em 1fr}
+ .studyRule{font-size:15px;margin-top:17px}#studyChecks li{font-size:14px}#learning h3{font-size:19px}
+ .studyLinks{flex-direction:column;align-items:flex-start}
+}
