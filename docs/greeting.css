@@ -1,0 +1,91 @@
+/* 主页独立欢迎区，日报生成时只换下方的日报。 */
+.mWelcome,.mWelcome *{box-sizing:border-box}
+.mWelcome [hidden]{display:none!important}
+.mWelcome{--mInk:#102f35;--pine:#006e62;--honey:#ffb730;background:#fffaef;color:var(--mInk);position:relative;isolation:isolate;overflow:hidden;padding:0;border-bottom:1px solid #d6e1db}
+.mWelcome:before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background-image:linear-gradient(to right,#708f8015 1px,transparent 1px),linear-gradient(to bottom,#708f8015 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(97deg,transparent 26%,#000 75%)}
+.mGrid{display:grid;grid-template-columns:1.04fr 1fr;gap:24px;align-items:center;padding:clamp(26px,4vw,60px) 0}
+.mText{padding:10px 0;z-index:1}
+.mKicker,.mActions,.mMain,.mGhost,.mMore,.mTime,.mSteps{display:flex;align-items:center}
+.mKicker{gap:9px;font-size:15px;font-weight:700;line-height:1.5;letter-spacing:.04em;color:var(--pine)}
+.mKicker span{width:4px;height:4px;border-radius:50%;background:#bb7d17;margin:0 4px}
+.mWelcome h1{font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-size:clamp(52px,5.2vw,76px);line-height:1.18;font-weight:900;letter-spacing:-.047em;margin:.39em 0 .5em;color:var(--mInk);-webkit-text-stroke:.018em}
+.mWelcome em{font-style:normal;display:inline-block;position:relative;color:#007467}
+.mWelcome em svg{position:absolute;left:-.03em;bottom:-.14em;width:104%;height:.28em;z-index:-1}
+.mLead{max-width:485px;line-height:1.85;font-size:clamp(16px,1.3vw,18px);color:#345156;text-wrap:pretty}
+.mActions{gap:14px;margin-top:27px;flex-wrap:wrap}
+.mMain,.mGhost{border-radius:14px;border:2px solid var(--mInk);font-weight:700;font-size:17px;gap:10px;min-height:52px;justify-content:center;line-height:1.3;transition:transform .18s,box-shadow .18s,background .18s;text-decoration:none}
+.mMain{background:var(--honey);box-shadow:0 4px 0 var(--mInk);color:var(--mInk);padding:12px 27px}
+.mGhost{background:#fffdfa;color:var(--mInk);padding:12px 21px;box-shadow:0 4px 0 #17383a20}
+.mMain:hover,.mGhost:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--mInk);text-decoration:none}
+.mMain:active,.mGhost:active{transform:translateY(3px);box-shadow:none}
+.mMain[aria-expanded=true]{background:#fff}
+.mMore{gap:0;font-size:14px;color:#365456;font-weight:600;margin-top:30px}
+.mMore a{line-height:1.14}.mMore a+a{margin-left:17px;padding-left:17px;border-left:1px solid #8eac9c}
+.mArt{position:relative;aspect-ratio:1.13;isolation:isolate}
+.mDisc{position:absolute;inset:5% 10%;border-radius:50%;background:linear-gradient(152deg,#ffda77 0%,#ffc045 75%);z-index:-2}
+.mDisc:before{content:"";position:absolute;inset:-4%;border-radius:50%;border:1.5px dashed #a46b225a}
+.mDeco{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+#mPortrait{position:absolute;inset:0}
+#mPortrait:after{content:"";height:8%;width:60%;position:absolute;left:20%;bottom:-1%;background:radial-gradient(ellipse,#44382747 0%,#88652416 55%,transparent 71%);z-index:-1}
+#mPortrait img{display:block;position:absolute;left:50%;top:0;transform:translateX(-50%) rotate(-3deg);width:90%;height:98%;object-fit:contain;filter:drop-shadow(0 12px 8px #50310e21)}
+.mArt.isOpen .mDisc{background:#cbece2;inset:1% 16% 24%}.mArt.isOpen .mDeco{opacity:0}
+#rigView{position:absolute;inset:0;display:grid;grid-template-rows:minmax(0,1fr) auto;align-items:stretch}
+#moldRig{min-height:0;min-width:0}#moldRig svg{display:block;margin:auto}
+.mControls{background:#fffefa;border-radius:18px;box-shadow:0 5px 0 #14373b12;border:1.5px solid #173c3f;padding:9px 13px 11px;width:min(100%,434px);justify-self:center}
+.mTime{gap:10px;margin:6px 0}
+.mTime button,.mSteps button{font-size:14px;font-weight:700;line-height:1.4;padding:7px 9px;color:var(--mInk);border:none;background:none;border-radius:9px;white-space:nowrap}
+.mTime button:hover,.mSteps button:hover{background:#e4eee9}
+.mSteps{gap:5px}.mSteps button{flex:1;background:#f0f3ea}
+.mSteps button[aria-current=true]{background:var(--pine);color:white}
+#rigSeek{width:100%;min-width:0;accent-color:var(--pine);cursor:pointer}
+#rigStatus{color:#244947;font-size:14px;line-height:1.45;text-align:center;margin:0}
+@media(max-width:1050px) and (min-width:801px){
+ .mGrid{gap:10px}.mWelcome h1{font-size:clamp(46px,5.45vw,59px)}
+ .mMain,.mGhost{padding:11px 16px;font-size:15px}
+ .mArt.isOpen{height:415px;width:100%}
+ .mMore a+a{margin-left:12px;padding-left:12px}
+}
+@media(max-width:800px){
+ .mGrid{display:flex;flex-direction:column;gap:12px;padding:30px 0}
+ .mText{display:contents}
+ .mKicker{order:0;font-size:13px}.mKicker svg{width:19px}
+ .mWelcome h1{order:1;text-align:center;font-size:clamp(32px,7.75vw,48px);margin:0;letter-spacing:-.04em}
+ .mWelcome h1 br{display:none}
+ .mArt{order:2;width:min(90%,370px);margin:9px 0 1px}
+ .mLead{order:3;text-align:center;font-size:15px;max-width:31em}
+ .mActions{order:4;margin-top:4px;gap:10px;justify-content:center}
+ .mMore{order:5;margin-top:14px;font-size:13px}
+ .mMain,.mGhost{min-height:45px;font-size:15px;padding:10px 15px;gap:5px}
+ .mArt.isOpen{height:420px;width:min(100%,410px)}
+ .mMore a+a{margin-left:12px;padding-left:12px}
+ .mControls{padding:9px}
+ .mTime button,.mSteps button{min-height:37px}
+}
+@media(max-width:480px){
+ .mWelcome h1{font-size:clamp(29px,8.4vw,40px)}
+ .mArt{width:84%}
+ .mLead{font-size:14px;max-width:25em;line-height:1.7}
+ .mGrid{padding:24px 0 27px}
+}
+@media(max-width:374px){
+ .mActions{gap:8px}.mMain,.mGhost{font-size:14px;padding:8px 10px}
+ .mMore{font-size:12px}.mMore a+a{margin-left:9px;padding-left:9px}
+ .mWelcome h1{font-size:8.15vw}
+}
+@media(prefers-reduced-motion:reduce){.mWelcome *{transition:none!important}}
+
+.mMenu{display:none;color:white;background:none;border:1px solid #89a4ae;border-radius:8px;padding:5px 12px;font-size:14px}
+@media(max-width:850px){
+ .mMenu:not([hidden]){display:block}
+ #siteMenu.mManaged{display:none;width:100%}
+ #siteMenu.mManaged.mShown{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+ #siteMenu a{padding:6px 0}
+ .bar{padding:12px 0;min-height:57px}
+}
+@media(orientation:landscape) and (min-width:851px) and (max-height:620px){
+ .mGrid{padding:23px 0}
+ .mArt{max-width:465px;width:100%;justify-self:center}
+ .mWelcome h1{font-size:49px;margin:.26em 0 .4em}
+ .mMore{margin-top:24px}
+ .mActions{margin-top:19px}
+}

@@ -23,9 +23,46 @@ section{padding:74px 0}h2{font-size:clamp(27px,3vw,40px);margin:15px 0}p{max-wid
 @media(max-width:850px){.bar{height:auto;flex-wrap:wrap;gap:15px;padding:16px 0}.brand{font-size:17px}.brand svg{width:25px}nav{font-size:13px;gap:8px 14px;flex-wrap:wrap}.brand{white-space:nowrap}.split{grid-template-columns:1fr;padding:38px 0;gap:40px}.cover{width:min(96%,480px);margin-bottom:15px}.metrics{gap:14px;flex-wrap:wrap}.metrics b{font-size:18px}.btn{padding:9px 16px;font-size:15px}.box{padding:20px}.row{align-items:flex-start;flex-direction:column;gap:18px}#measures{grid-template-columns:1fr;gap:18px;padding:18px 0}#measures b{font-size:23px;display:inline;margin-left:15px}.body p{grid-template-columns:1fr}.body{padding:4px 16px 20px}section{padding:46px 0}summary{padding:14px 15px}summary span{display:block}.actions{margin:22px 0 0}.saying{font-size:16px}h1{font-size:clamp(33px,9vw,48px)}.search button{padding:8px 15px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(min-width:851px) and (max-width:1100px){.split{grid-template-columns:1.18fr 1fr}.intro{font-size:15px}.metrics{gap:14px}.btn{padding:9px 13px;font-size:14px}}@media(orientation:landscape) and (max-height:590px) and (min-width:650px){.split{display:grid;grid-template-columns:1.2fr 1fr;padding:25px 0;gap:18px}.bar{min-height:56px;height:auto;padding:10px 0}.cover{width:100%;margin:0}.hero h1{font-size:3.9vw;margin:10px 0}.hero .intro{font-size:14px;line-height:1.6}.saying{font-size:14px;margin-top:10px}.metrics{display:none}.btn{padding:7px 11px;min-height:36px;font-size:13px}.actions{margin-top:14px}.eyebrow{font-size:11px;letter-spacing:1px}}</style>
 <link rel="stylesheet" href="study.css">
+<link rel="stylesheet" href="greeting.css">
 </head><body>
-<header><div class="wrap bar"><a href="#top" class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M2 3H34V14H23V10H13V14H2Z M2 22H13V26H23V22H34V33H2Z" fill="#70e7d2"/><path d="M14 13H22V23H14Z" fill="#ff8235"/></svg>AI 模具设计助手</a><nav><a href="frames.html" class="studyNav">逐帧对照</a><a href="#reports">每日进展</a><a href="cases.html">看案例</a><a data-path="上手/UG与MCP接入.md" href="../上手/UG与MCP接入.md">接 UG</a><a data-path="上手/让AI接手.md" href="../上手/让AI接手.md">AI 上手</a><a href="#try">试一单</a><a href="#find">查规则</a><a href="#join">一起改</a><a href="https://github.com/498600589-byte/mold-design-agent">GitHub ↗</a></nav></div></header>
-<main id="top"><!-- project-day:start -->
+<header><div class="wrap bar"><a href="#top" class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M2 3H34V14H23V10H13V14H2Z M2 22H13V26H23V22H34V33H2Z" fill="#70e7d2"/><path d="M14 13H22V23H14Z" fill="#ff8235"/></svg>AI 模具设计助手</a><button type="button" class="mMenu" aria-expanded="false" aria-controls="siteMenu" hidden>目录 <span aria-hidden="true">☰</span></button><nav id="siteMenu"><a href="frames.html" class="studyNav">逐帧对照</a><a href="#reports">每日进展</a><a href="cases.html">看案例</a><a data-path="上手/UG与MCP接入.md" href="../上手/UG与MCP接入.md">接 UG</a><a data-path="上手/让AI接手.md" href="../上手/让AI接手.md">AI 上手</a><a href="#try">试一单</a><a href="#find">查规则</a><a href="#join">一起改</a><a href="https://github.com/498600589-byte/mold-design-agent">GitHub ↗</a></nav></div></header>
+<main id="top">
+<section class="mWelcome" id="welcome" aria-labelledby="greetTitle">
+  <div class="wrap mGrid">
+    <div class="mText">
+      <div class="mKicker"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2 8 12 3 22 8 12 13Z" fill="#ff9b3f" stroke="#173b3d" stroke-width="1.8" stroke-linejoin="round"/><path d="m2 12 10 5 10-5m-20 4 10 5 10-5" stroke="#173b3d" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>AI 模具设计助手<span></span>非商业共创</div>
+      <h1 id="greetTitle">这副模具，<br><em>咱们一起拆<svg viewBox="0 0 340 22" preserveAspectRatio="none" aria-hidden="true"><path d="M4 18Q122 -5 325 6L339 11Q200 9 125 15T4 18Z" fill="#ffc34d"/></svg></em>！</h1>
+      <p class="mLead">哪块钢先退？顶针该落在哪儿？<br>先看开合模，再对照 51 件产品的拆法。</p>
+      <div class="mActions">
+        <button type="button" id="openMold" class="mMain" hidden aria-expanded="false" aria-controls="rigView"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20"><path d="M5 3Q5 1 7 2L18 9Q19 10 18 11L7 18Q5 19 5 17Z" fill="currentColor"/></svg>拆开看</button>
+        <a class="mGhost" href="frames.html">看 51 件逐帧对照 <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="mMore"><a href="#reports">每日进展 ↓</a><a href="#find"><b id="total">121</b> 条设计规则</a><a href="#join">我有个反例</a></div>
+    </div>
+    <div class="mArt">
+      <div class="mDisc" aria-hidden="true"></div>
+      <svg class="mDeco" viewBox="0 0 520 460" aria-hidden="true" fill="none">
+        <g stroke-linecap="round"><path d="M45 117l-20-9m30-4L44 80m25 20 1-13" stroke="#f38a30" stroke-width="6"/>
+        <path d="M466 267q0 18-19 20 19 1 19 20 1-19 20-20-19-1-20-20Z" fill="#ffae26" stroke="#203c40" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M485 306v15m-7-7h14" stroke="#008273" stroke-width="3.5"/>
+        <path d="M105 362v21m-10-10h20" stroke="#008273" stroke-width="4"/>
+        <path d="m456 86 6 11 12 4-12 5-6 12-5-12-12-5 12-4Z" fill="#007f72" stroke="#007f72" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="85" cy="312" r="6" stroke="#ed8f30" stroke-width="4"/>
+        <circle cx="466" cy="147" r="5" fill="#ffaf3f"/></g>
+      </svg>
+      <div id="mPortrait"><img src="mold-pal.png" alt="笑眯眯的青绿色注塑模具竖起大拇指，模仁上托着橙色小齿轮" fetchpriority="high"></div>
+      <div id="rigView" hidden>
+        <div id="moldRig" role="img" aria-label="Q 版注塑模具开合示意"></div>
+        <div class="mControls" role="group" aria-label="开合模动作">
+          <div class="mSteps"><button data-phase="0" type="button">合模</button><button data-phase="1" type="button">开模</button><button data-phase="2" type="button">顶出</button><button data-phase="3" type="button">取件</button></div>
+          <div class="mTime"><button type="button" id="rigPlay">播放</button><input id="rigSeek" aria-label="演示进度" type="range" min="0" max="3" step="0.01" value="0"><button id="rigHome" type="button">复位</button></div>
+          <p id="rigStatus" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- project-day:start -->
 <section class="wrap" id="reports" aria-label="开模学习进展">
 <div class="dayRoll"><b>每日复盘</b><div id="dayStrip"><div class="dayFlash"><time>2026-12-29</time><span>长槽芯退出塑件后，还可能占着上模要经过的空间。下一次审图要继续问“谁接着走，整段能否让开”。这条方法已经写回知识库，同件复做还没有测出分数提升。</span></div></div><button type="button" id="rollPause" hidden>暂停滚动</button></div>
 <picture class="dailyChart"><source media="(max-width:680px)" srcset="daily-mobile.svg"><img src="daily.svg" width="100%" alt="最近七天的仓库文档和六项学习覆盖，以及最新一批产品的分布和几何得分。"></picture>
@@ -37,16 +74,6 @@ section{padding:74px 0}h2{font-size:clamp(27px,3vw,40px);margin:15px 0}p{max-wid
 <div class="studyLinks"><a class="link" href="逐帧对照.csv" download>下载 458 帧对照表 ↓</a><a class="link" href="双方单退对照.csv" download>下载 204 组单退表 ↓</a></div>
 </section>
 <!-- project-day:end -->
-<div class="hero"><div class="wrap split"><div>
-<div class="eyebrow">注塑模具　/　非商业共创版</div>
-<h1>让 AI 多查一遍，<br>让工程师<em>少返一次工。</em></h1>
-<p class="intro">图纸改了三版，还记得客户最早说的禁区吗？<br>让 AI 查记录、核尺寸、找漏项，把时间留给工程师做判断。</p>
-<div class="saying">欢迎来试，也欢迎指出哪一步做不出来。</div>
-<div class="actions"><a class="btn primary" href="frames.html">看 51 件逐帧对照 →</a><a class="btn" href="#learning">六项学习图 ↓</a><a class="btn" href="https://github.com/498600589-byte/mold-design-agent/archive/refs/heads/main.zip">下载非商业版</a></div>
-<div class="metrics"><span><b>60</b> 篇专题</span><span><b id="total">121</b> 条规则</span><span><b>16</b> 张空表</span></div>
-</div><a href="structure.svg" class="cover" aria-label="查看模架分层示意"><img src="structure.svg" width="622" height="574" style="height:auto" alt="模架分层示意，展示前后模与顶出组件"></a>
-</div></div>
-
 <section id="learning" aria-labelledby="learning-title"><div class="wrap">
 <div class="eyebrow">学习日志　/　2026.12.29</div>
 <h2 id="learning-title">芯子已经退开，上模怎么还会撞？</h2>
@@ -74,6 +101,7 @@ section{padding:74px 0}h2{font-size:clamp(27px,3vw,40px);margin:15px 0}p{max-wid
  </div>
 </div>
 <p class="studyLinks"><a class="link" id="studyFrames" href="frames.html">看本件逐帧对照 →</a><a class="link" href="../知识库/wiki/整模设计/31-开模学习日志-2026-12-29.md" data-path="知识库/wiki/整模设计/31-开模学习日志-2026-12-29.md">完整学习日志 ↗</a>
+<a class="link" href="structure.svg">模架分层图 ↗</a>
 <a class="link" href="../案例/成型钢对照.md" data-path="案例/成型钢对照.md">查 51 件分模差异 ↗</a>
 <a class="link" href="../案例/成型钢对照.csv" data-path="案例/成型钢对照.csv">查看逐件数据表 ↗</a></p>
 <details class="moreStudy"><summary>展开查看知识回写方法和逐小时学习计划</summary><div class="lessonFlow">
@@ -110,4 +138,5 @@ section{padding:74px 0}h2{font-size:clamp(27px,3vw,40px);margin:15px 0}p{max-wid
 </div></section></main>
 <footer><div class="wrap row"><span>AI 模具设计助手　·　限非商业使用　·　主架构由项目方维护</span><span>仅供工程评审，现场放行由授权工程师确认。</span></div></footer>
 <script src="rules.js"></script><script src="app.js"></script>
-<script src="study-data.js"></script><script src="study.js"></script></body></html>
+<script src="study-data.js"></script><script src="study.js"></script>
+<script src="mold-demo.js"></script><script src="greeting.js"></script></body></html>

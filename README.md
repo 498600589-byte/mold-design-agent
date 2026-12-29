@@ -1,3 +1,10 @@
+<a href="https://498600589-byte.github.io/mold-design-agent/#welcome">
+  <picture>
+    <source media="(max-width: 680px)" srcset="docs/hello-mobile.png">
+    <img src="docs/hello.png" width="100%" alt="这副模具，咱们一起拆！进入 AI 模具设计助手欢迎页，分步看合模、开模、顶出和取件。">
+  </picture>
+</a>
+
 # AI 模具设计助手
 
 [**查看 51 件逐帧对照**](https://498600589-byte.github.io/mold-design-agent/frames.html) · [在线学习图](https://498600589-byte.github.io/mold-design-agent/#learning) · [下载主分支 ZIP](https://github.com/498600589-byte/mold-design-agent/archive/refs/heads/main.zip) · [日报历史](项目日报/README.md)
@@ -67,7 +74,7 @@
 <details>
 <summary><b>更多案例、试一单、接入 UG 与共创说明</b></summary>
 
-<a href="https://498600589-byte.github.io/mold-design-agent/"><img src="docs/welcome.svg" width="100%" alt="AI 模具设计助手 · 欢迎来试，也欢迎指出哪一步做不出来。"></a>
+[查看原模架分层示意图](docs/structure.svg)
 
 ## 这块钢谁带着走，换张图还退得出吗？
 
