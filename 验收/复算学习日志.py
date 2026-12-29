@@ -50,6 +50,29 @@ def main():
     check(counts == [4, 3, 0, 3, 3, 2], "六项实例有变化")
     print(f"{len(rows)} 件，几何均分 {sum(scores)/len(scores):.1f}，分布 {dict(distribution)}")
     print(f"各方向有记录的项数 {counts}，整批覆盖率 {sum(counts)/30:.0%}")
+    def table_rows(name):
+        with (ROOT / "docs" / name).open(encoding="utf-8-sig", newline="") as handle:
+            return list(csv.reader(handle))[1:]
+
+    frames = table_rows("逐帧对照.csv")
+    tests = table_rows("双方单退对照.csv")
+    html = (ROOT / "docs/frames.html").read_text("utf-8")
+    listing = json.loads(html.split('<script id="frameData" type="application/json">', 1)[1].split('</script>', 1)[0])
+    check(len(listing) == len(names) and {p["name"] for p in listing} == names, "逐帧产品不匹配")
+    check(len(frames) == 458 and len(tests) == 204, "逐帧与试退总数")
+    for item in listing:
+        name = item["name"]
+        seq = [r for r in frames if r[0] == name]
+        group = [r for r in tests if r[0] == name]
+        check(len(seq) > 1 and [int(r[1]) for r in seq] == list(range(len(seq))), name)
+        check(all(r[6] == item["summary"] == table[name]["参考和自案差别"] for r in seq), name)
+        check([r[2:5] for r in seq] == item["steps"], name)
+        check(len(group) == 4 and [r[1:9] for r in group] == item["pairs"], name)
+        check({(r[1], r[2]) for r in group} == {(half, pos) for half in ("上模", "下模") for pos in ("0.1", "1")}, name)
+    comparable = Counter((r[4], r[6]) for r in tests if r[7] == "是")
+    check(comparable == {("交叠未超限", "交叠未超限"): 150, ("检出超限交叠", "交叠未超限"): 18,
+                         ("检出超限交叠", "检出超限交叠"): 1}, "双方单退可比结果")
+    print("51 个起点和 407 段动作，204 组试退中有 169 组同条件可比。")
     print("旧件记录核对完成。未复算三维模型，未评定新件能力。")
 
 

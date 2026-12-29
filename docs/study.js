@@ -41,6 +41,8 @@
   function render() {
     const part = scope.value === 'all' ? null : parts[Number(scope.value)];
     const work = part ? part.work : combined;
+    $('studyFrames').href=part?'frames.html#'+encodeURIComponent(part.name):'frames.html';
+    $('studyFrames').textContent=part?'看本件逐帧对照 →':'查看全部逐帧对照 →';
     const j = work[active];
     const earned = work.reduce((s,bits) => s + count(bits),0);
     const possible = 5 * work.filter(bits => bits !== null).length;
@@ -79,4 +81,28 @@
   scope.addEventListener('change',render);
   render();
   $('studyPanel').hidden=false;
+})();
+
+// 日报只在浏览本页时轮播。所有记录在图下按日期直接展开。
+(() => {
+  const items = Array.from(document.querySelectorAll('.dayFlash'));
+  if (items.length < 2) return;
+  const strip = document.getElementById('dayStrip');
+  const pause = document.getElementById('rollPause');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let index = 0, paused = reduced.matches;
+  pause.hidden = false;
+  function refresh() {
+    pause.textContent = paused ? '继续滚动' : '暂停滚动';
+    pause.setAttribute('aria-pressed',String(paused));
+  }
+  pause.addEventListener('click', () => { paused = !paused; refresh(); });
+  reduced.addEventListener('change', () => { if (reduced.matches) { paused = true; refresh(); } });
+  refresh();
+  setInterval(() => {
+    if (paused || document.hidden || strip.matches(':hover') || !window.getSelection().isCollapsed) return;
+    items[index].hidden = true;
+    index = (index + 1) % items.length;
+    items[index].hidden = false;
+  }, 9000);
 })();

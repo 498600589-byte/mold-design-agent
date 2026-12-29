@@ -1,3 +1,6 @@
+.dailyChart{display:block;margin:18px 0}.dailyChart img{width:100%;height:auto;display:block}.moreStudy .lessonFlow{padding:18px}.moreStudy summary{font-weight:700;cursor:pointer}
+#reports{padding:38px 0}#reports p{margin-top:12px;max-width:965px}#reports .studyLinks{margin-bottom:0}
+@media(min-width:851px) and (max-width:1080px){header .bar{height:auto;min-height:79px;gap:16px}header .brand{white-space:nowrap}header .bar nav{justify-content:flex-end;gap:5px 10px}}
 .studyNav{color:var(--mint);font-weight:bold}
 #learning{background:#edf3f3;scroll-margin-top:-10px;padding:56px 0}
 #learning h3{font-size:21px;line-height:1.45}
@@ -63,4 +66,32 @@
  .studyPlan{padding:18px 15px}.studyPlan dl{font-size:14px;grid-template-columns:4.75em 1fr}
  .studyRule{font-size:15px;margin-top:17px}#studyChecks li{font-size:14px}#learning h3{font-size:19px}
  .studyLinks{flex-direction:column;align-items:flex-start}
+}
+
+#reports{padding-top:20px}
+.dayRoll,.dayFlash,.dayItem{display:grid;gap:16px;align-items:center}
+.dayRoll{grid-template-columns:auto 1fr auto;border-left:4px solid #007162;padding:14px 16px;background:white;border-radius:4px 12px 12px 4px;font-size:15px}
+.dayRoll>b{font-size:17px;color:#005e50}
+.dayFlash{grid-template-columns:auto 1fr}
+.dayFlash[hidden]{display:none}
+#dayStrip{overflow:hidden;min-width:0}
+.dayFlash time,.dayItem time{font-variant-numeric:tabular-nums;font-weight:700;color:#006658}
+.dayRoll button{background:#eff7f5;border:1px solid #a5cbc6;border-radius:8px;color:#005e50;padding:6px 10px;font-size:14px}
+.dayItem{grid-template-columns:160px 1fr;padding:18px 0;border-bottom:1px solid #c7d7da}
+.dayItem time{display:block;font-size:20px}
+.dayItem a{font-size:14px;margin-right:14px}
+.dayItem span{display:block;margin-top:5px;color:#446172;font-size:15px}
+#reports .dayItem p{margin:0;font-weight:600}
+.dayFeed>p{font-size:15px;color:#446172}
+@media(prefers-reduced-motion:no-preference){
+ .dayFlash{animation:dailyIn .4s ease-out}
+ @keyframes dailyIn{from{transform:translateY(14px);opacity:.1}to{transform:none;opacity:1}}
+}
+@media(max-width:700px){
+ .dayRoll{grid-template-columns:1fr auto;gap:6px;padding:10px 12px}
+ #dayStrip{grid-column:1/-1;grid-row:2}
+ .dayFlash,.dayItem{grid-template-columns:1fr;gap:6px}
+ .dayRoll button{grid-column:2;grid-row:1}
+ .dayItem time{display:inline-block;margin-right:12px;font-size:16px}
+ .dayItem a{margin-right:8px}
 }

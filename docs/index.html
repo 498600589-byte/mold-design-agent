@@ -24,16 +24,29 @@ section{padding:74px 0}h2{font-size:clamp(27px,3vw,40px);margin:15px 0}p{max-wid
 @media(min-width:851px) and (max-width:1100px){.split{grid-template-columns:1.18fr 1fr}.intro{font-size:15px}.metrics{gap:14px}.btn{padding:9px 13px;font-size:14px}}@media(orientation:landscape) and (max-height:590px) and (min-width:650px){.split{display:grid;grid-template-columns:1.2fr 1fr;padding:25px 0;gap:18px}.bar{min-height:56px;height:auto;padding:10px 0}.cover{width:100%;margin:0}.hero h1{font-size:3.9vw;margin:10px 0}.hero .intro{font-size:14px;line-height:1.6}.saying{font-size:14px;margin-top:10px}.metrics{display:none}.btn{padding:7px 11px;min-height:36px;font-size:13px}.actions{margin-top:14px}.eyebrow{font-size:11px;letter-spacing:1px}}</style>
 <link rel="stylesheet" href="study.css">
 </head><body>
-<header><div class="wrap bar"><a href="#top" class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M2 3H34V14H23V10H13V14H2Z M2 22H13V26H23V22H34V33H2Z" fill="#70e7d2"/><path d="M14 13H22V23H14Z" fill="#ff8235"/></svg>AI 模具设计助手</a><nav><a href="#learning" class="studyNav">学习日志</a><a href="cases.html">看案例</a><a data-path="上手/UG与MCP接入.md" href="../上手/UG与MCP接入.md">接 UG</a><a data-path="上手/让AI接手.md" href="../上手/让AI接手.md">AI 上手</a><a href="#try">试一单</a><a href="#find">查规则</a><a href="#join">一起改</a><a href="https://github.com/498600589-byte/mold-design-agent">GitHub ↗</a></nav></div></header>
-<main id="top"><div class="hero"><div class="wrap split"><div>
-<div class="eyebrow">注塑模具　/　非商业共创版　/　12.29 更新</div>
+<header><div class="wrap bar"><a href="#top" class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M2 3H34V14H23V10H13V14H2Z M2 22H13V26H23V22H34V33H2Z" fill="#70e7d2"/><path d="M14 13H22V23H14Z" fill="#ff8235"/></svg>AI 模具设计助手</a><nav><a href="frames.html" class="studyNav">逐帧对照</a><a href="#reports">每日进展</a><a href="cases.html">看案例</a><a data-path="上手/UG与MCP接入.md" href="../上手/UG与MCP接入.md">接 UG</a><a data-path="上手/让AI接手.md" href="../上手/让AI接手.md">AI 上手</a><a href="#try">试一单</a><a href="#find">查规则</a><a href="#join">一起改</a><a href="https://github.com/498600589-byte/mold-design-agent">GitHub ↗</a></nav></div></header>
+<main id="top"><!-- project-day:start -->
+<section class="wrap" id="reports" aria-label="开模学习进展">
+<div class="dayRoll"><b>每日复盘</b><div id="dayStrip"><div class="dayFlash"><time>2026-12-29</time><span>长槽芯退出塑件后，还可能占着上模要经过的空间。下一次审图要继续问“谁接着走，整段能否让开”。这条方法已经写回知识库，同件复做还没有测出分数提升。</span></div></div><button type="button" id="rollPause" hidden>暂停滚动</button></div>
+<picture class="dailyChart"><source media="(max-width:680px)" srcset="daily-mobile.svg"><img src="daily.svg" width="100%" alt="最近七天的仓库文档和六项学习覆盖，以及最新一批产品的分布和几何得分。"></picture>
+<div class="dayFeed"><h2>每天学到什么</h2>
+<p>按北京时间汇总，最新一份在最上方。括号里是相对上一份日结的变化。正式成绩见独立盲测记录。</p>
+<article class="dayItem"><div><time>2026-12-29</time><a href="daily.svg" class="link">当日图</a><a href="../项目日报/2026-12-29.md" data-path="项目日报/2026-12-29.md" class="link">读日报 ↗</a></div><div><p>长槽芯退出塑件后，还可能占着上模要经过的空间。下一次审图要继续问“谁接着走，整段能否让开”。这条方法已经写回知识库，同件复做还没有测出分数提升。</p><span>仓库 168（基线） 篇　·　Wiki 正文 73（基线） 篇　·　六项覆盖 15/30　·　51 件几何均分 89.0</span></div></article></div>
+<div class="studyLinks"><a class="link" href="../项目日报/README.md" data-path="项目日报/README.md">历次日报与盲测 ↗</a><a class="link" href="#learning">查看六项学习图 ↓</a><a class="link" href="https://github.com/498600589-byte/mold-design-agent/archive/refs/heads/main.zip">下载项目 ↓</a></div>
+<p><b>51 件复盘</b>　<a class="link" href="frames.html">打开逐帧对照</a>，按产品名称选件，点「下一帧」看我方动作。切到「双方单退」对照几何试退。原模只提供合模模型，未提供真实动作记录。</p>
+<div class="studyLinks"><a class="link" href="逐帧对照.csv" download>下载 458 帧对照表 ↓</a><a class="link" href="双方单退对照.csv" download>下载 204 组单退表 ↓</a></div>
+</section>
+<!-- project-day:end -->
+<div class="hero"><div class="wrap split"><div>
+<div class="eyebrow">注塑模具　/　非商业共创版</div>
 <h1>让 AI 多查一遍，<br>让工程师<em>少返一次工。</em></h1>
 <p class="intro">图纸改了三版，还记得客户最早说的禁区吗？<br>让 AI 查记录、核尺寸、找漏项，把时间留给工程师做判断。</p>
 <div class="saying">欢迎来试，也欢迎指出哪一步做不出来。</div>
-<div class="actions"><a class="btn primary" href="#learning">看 51 件学习日志 ↓</a><a class="btn" href="cases.html">看三组案例</a><a class="btn" href="https://github.com/498600589-byte/mold-design-agent/archive/refs/heads/main.zip">下载非商业版</a></div>
+<div class="actions"><a class="btn primary" href="frames.html">看 51 件逐帧对照 →</a><a class="btn" href="#learning">六项学习图 ↓</a><a class="btn" href="https://github.com/498600589-byte/mold-design-agent/archive/refs/heads/main.zip">下载非商业版</a></div>
 <div class="metrics"><span><b>60</b> 篇专题</span><span><b id="total">121</b> 条规则</span><span><b>16</b> 张空表</span></div>
 </div><a href="structure.svg" class="cover" aria-label="查看模架分层示意"><img src="structure.svg" width="622" height="574" style="height:auto" alt="模架分层示意，展示前后模与顶出组件"></a>
 </div></div>
+
 <section id="learning" aria-labelledby="learning-title"><div class="wrap">
 <div class="eyebrow">学习日志　/　2026.12.29</div>
 <h2 id="learning-title">芯子已经退开，上模怎么还会撞？</h2>
@@ -60,10 +73,10 @@ section{padding:74px 0}h2{font-size:clamp(27px,3vw,40px);margin:15px 0}p{max-wid
   </div>
  </div>
 </div>
-<p class="studyLinks"><a class="link" href="../知识库/wiki/整模设计/31-开模学习日志-2026-12-29.md" data-path="知识库/wiki/整模设计/31-开模学习日志-2026-12-29.md">完整学习日志 ↗</a>
+<p class="studyLinks"><a class="link" id="studyFrames" href="frames.html">看本件逐帧对照 →</a><a class="link" href="../知识库/wiki/整模设计/31-开模学习日志-2026-12-29.md" data-path="知识库/wiki/整模设计/31-开模学习日志-2026-12-29.md">完整学习日志 ↗</a>
 <a class="link" href="../案例/成型钢对照.md" data-path="案例/成型钢对照.md">查 51 件分模差异 ↗</a>
 <a class="link" href="../案例/成型钢对照.csv" data-path="案例/成型钢对照.csv">查看逐件数据表 ↗</a></p>
-<div class="lessonFlow">
+<details class="moreStudy"><summary>展开查看知识回写方法和逐小时学习计划</summary><div class="lessonFlow">
 <div><h3>经验怎样留给下一件</h3>
 <ol>
 <li><b>对照两套拆法</b>　先存我方方案，再查参考。标出具体哪张面换了成型钢。原模缺少动作记录，退让顺序只作推演。</li>
@@ -81,7 +94,7 @@ section{padding:74px 0}h2{font-size:clamp(27px,3vw,40px);margin:15px 0}p{max-wid
 <dt>13:00</dt><dd>水路　换浇口位置，重查冷却回路</dd>
 <dt>14:00 起</dt><dd>按小时补验薄弱项，整理反例</dd>
 </dl><p>这是学习计划，尚未启动定时任务。每轮拟留下原判断、差异、修改和复核结果。</p></div>
-</div>
+</div></details>
 </div></section>
 <section class="wrap" id="try"><div class="eyebrow">01　/　先看一笔能算清的账</div>
 <h2>同一副模具，换台机还能用吗？</h2><p>模厚 320 mm，需要开模 260 mm。切换工厂，看看机台允许的尺寸够不够。这里使用两家虚拟工厂的机 01，集中比较三个条件。</p>

@@ -1,5 +1,7 @@
 # 版本记录
 
+[项目日报与正式盲测历史](项目日报/README.md) · [逐帧对照入口](https://498600589-byte.github.io/mold-design-agent/frames.html) · [动作表](docs/逐帧对照.csv) · [单退对照表](docs/双方单退对照.csv)
+
 ## 2026-12-29 · 51 件开模复盘与学习日志
 
 - [学习日志](知识库/wiki/整模设计/31-开模学习日志-2026-12-29.md)与[欢迎页](https://498600589-byte.github.io/mold-design-agent/#learning)增加六个方向的单件与整批覆盖率，正式盲测独立保留。
