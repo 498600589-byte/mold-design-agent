@@ -184,6 +184,65 @@ def rewrite(text, key, body):
     return text.split(start)[0]+start+'\n'+body+'\n'+stop+text.split(stop)[1]
 
 
+def shift_reports(data, last_day):
+    """班报独立于已封存日结。夜班按结束日归档，尚未收到的班次不推断件数。"""
+    rows=data.get('班报',[])
+    if not isinstance(rows,list):
+        raise ValueError('班报应为列表')
+    if not rows:
+        return '', '', ''
+    shifts=('夜班','白班')
+    grades=('难','中','易','未分档')
+    fields={'日期','班次','要点',*grades}
+    by_day={}
+    previous=None
+    for i,row in enumerate(rows):
+        if not isinstance(row,dict) or set(row)!=fields:
+            raise ValueError('班报字段缺失或多余')
+        key,kind,note=row['日期'],row['班次'],row['要点']
+        if not isinstance(key,str) or date.fromisoformat(key).isoformat()!=key or kind not in shifts:
+            raise ValueError('请检查班报日期和班次')
+        order=key,shifts.index(kind)
+        if previous and order<=previous:
+            raise ValueError('班报重复或逆序，同日先夜班后白班')
+        previous=order
+        if not isinstance(note,str) or not note.strip() or any(c in note for c in '<>[]|\r\n'):
+            raise ValueError('班报要点应为一行纯文本')
+        counts=[row[g] for g in grades]
+        unknown=counts[:3]==[None]*3
+        if any(type(v)!=int or v<0 for v in (counts[3:] if unknown else counts)):
+            raise ValueError('班报各档应为非负整数，未分档的首班可将难、中、易同时留空')
+        if unknown and (i!=0 or counts[3]==0):
+            raise ValueError('只有首班有未分档件时允许三档同时留空')
+        by_day.setdefault(key,{})[kind]=(sum(v for v in counts if v is not None),
+            ' / '.join('—' if v is None else str(v) for v in counts),note.strip())
+
+    end=date.fromisoformat(max(last_day,rows[-1]['日期']))
+    week=[(end-timedelta(days=i)).isoformat() for i in range(7)]
+    title='近七天新增复盘'
+    rule=('按北京时间结报，夜班 08:00，白班 20:00。各班依次列出难 / 中 / 易 / 未分档件数。'
+          '合计只加已报班次。破折号表示未报或未分档，0 表示已核实为零。复盘件数不计作正式盲测成绩。')
+    header=['| 结报日 | 夜班 | 白班 | 日合计 | 学习要点 |','|---|---|---|---:|---|']
+    def line(key):
+        entries=by_day.get(key,{})
+        total=str(sum(v[0] for v in entries.values()))+' 件' if entries else '—'
+        cells=[f'{entries[k][0]} 件（{entries[k][1]}）' if k in entries else '—' for k in shifts]
+        lessons='<br>'.join(f'{k}　{escape(v[2])}' for k,v in entries.items()) or '—'
+        md=f'| {key} | {cells[0]} | {cells[1]} | {total} | {lessons} |'
+        detail=''.join(f'<p>{k}　{cells[j]}</p>'+(
+            f'<span>{escape(entries[k][2])}</span>' if k in entries else '') for j,k in enumerate(shifts))
+        html=(f'<article class="dayItem"><div><time>{key}</time><b>日合计　{total}</b></div>'
+              f'<div>{detail}</div></article>')
+        return md,html
+    recent=[line(day) for day in week if day>=rows[0]['日期']]
+    md='\n\n### '+title+'\n\n'+rule+'\n\n'+'\n'.join(header+[v[0] for v in recent])
+    html=(f'\n<div class="dayFeed"><h2>{title}</h2><p>{rule}</p>'+
+          ''.join(v[1] for v in recent)+'</div>')
+    older=[line(day)[0] for day in sorted(by_day,reverse=True) if day<week[-1]]
+    archive=md+('\n\n### 更早的班报\n\n'+'\n'.join(header+older) if older else '')
+    return md,html,archive
+
+
 def build(data):
     days=data['日报']
     dates=[v['日期'] for v in days]
@@ -234,13 +293,13 @@ def build(data):
                 f'<div><p>{escape(notes[key])}</p><span>{summary}</span></div></article>')
         feed.append(detail)
         markdown.append(f"**[{key}]({link})**　{notes[key]}\n\n{summary}　[看当日图](docs/{base}.svg)")
-    latest=dates[-1]
+    weekly,shift_html,all_shifts=shift_reports(data,dates[-1])
     files_out='\n\n'.join(markdown)
     readme=root/'README.md'
     pages=docs/'index.html'
     archive=history.parent/'README.md'
-    files[archive]=rewrite(archive.read_text('utf8'),'daily-history','\n'+'\n'.join(history_rows)+'\n')
-    files[readme]=rewrite(readme.read_text('utf8'),'project-day',f'''## 开模学习进展 · 每日趋势
+    files[archive]=rewrite(archive.read_text('utf8'),'daily-history','\n'+'\n'.join(history_rows)+all_shifts+'\n')
+    files[readme]=rewrite(readme.read_text('utf8'),'project-day',f'''## 开模学习进展 · 每日趋势{weekly}
 
 <picture>
   <source media="(max-width: 680px)" srcset="docs/daily-mobile.svg">
@@ -255,7 +314,7 @@ def build(data):
 
 [滚动看日报](https://498600589-byte.github.io/mold-design-agent/#reports) · [历日增减表](项目日报/README.md) · [逐件差异](案例/成型钢对照.md) · [逐帧 CSV](docs/逐帧对照.csv) · [统计底表](项目日报/每日统计.json)''')
     files[pages]=rewrite(pages.read_text('utf8'),'project-day',f'''<section class="wrap" id="reports" aria-label="开模学习进展">
-<div class="dayRoll"><b>每日复盘</b><div id="dayStrip">{''.join(strip)}</div><button type="button" id="rollPause" hidden>暂停滚动</button></div>
+<div class="dayRoll"><b>每日复盘</b><div id="dayStrip">{''.join(strip)}</div><button type="button" id="rollPause" hidden>暂停滚动</button></div>{shift_html}
 <picture class="dailyChart"><source media="(max-width:680px)" srcset="daily-mobile.svg"><img src="daily.svg" width="100%" alt="最近七天的仓库文档和六项学习覆盖，以及最新一批产品的分布和几何得分。"></picture>
 <div class="dayFeed"><h2>每天学到什么</h2>
 <p>按北京时间汇总，最新一份在最上方。括号里是相对上一份日结的变化。正式成绩见独立盲测记录。</p>
