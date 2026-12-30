@@ -15,13 +15,51 @@ history = root / '项目日报/每日统计.json'
 
 
 
-def snapshot(day):
+def paired(data, day):
+    """只接受已报的分档复盘。按结报日期聚合，未报的班不补零。"""
+    rows=[r for r in data.get('班报', []) if r['日期']==day]
+    if not any('双卷' in r for r in rows):
+        return None
+    keys={'实作','查清失败','对照','方法','新增核清','转未决'}
+    totals={k:0 for k in keys-{'实作'}}
+    active=[0]*3
+    done=[0]*3
+    for row in rows:
+        q=row.get('双卷')
+        if not isinstance(q,dict) or set(q)!=keys or row['未分档']!=0:
+            raise ValueError('同日班报须采用同一分档口径')
+        n=q['实作']
+        finished=[row[g] for g in '难中易']
+        if not isinstance(n,list) or len(n)!=3 or any(type(x)!=int or x<0 for x in n+finished+[q[k] for k in totals]):
+            raise ValueError('分档和测算值应为非负整数')
+        if any(f>a for f,a in zip(finished,n)) or q['查清失败']>sum(finished):
+            raise ValueError('请复查实作、已结与查清失败的包含关系')
+        # 同一题的同一检查项只进一个格，不能把补验当作新答。
+        before,after=q['对照'],q['方法']
+        added,lost=q['新增核清'],q['转未决']
+        if before+added!=after+lost or lost>before or before+added>5*sum(n):
+            raise ValueError('首答增减与每件五项的分母不符')
+        for i in range(3):
+            active[i]+=n[i]
+            done[i]+=finished[i]
+        for k in totals:
+            totals[k]+=q[k]
+    return dict(totals,实作=active,完成=done,合计=sum(done),分母=sum(active))
+
+
+def snapshot(day, data):
     date.fromisoformat(day)
     if not (root / '项目日报' / (day+'.md')).exists():
         raise ValueError('需要同日的项目日报')
     entries = subprocess.check_output(['git','ls-files','-z','--','*.md'], cwd=root).decode().strip(chr(0)).split(chr(0))
     if len(entries) != len(set(entries)) or not all((root / p).is_file() for p in entries):
         raise ValueError('索引与文件清单不一致')
+    counts={'日期':day,'文档数':len(entries),'知识库内文档':sum(p.startswith('知识库/') for p in entries),
+            'Wiki正文':sum(p.startswith('知识库/wiki/') and p not in ('知识库/wiki/index.md','知识库/wiki/log.md') for p in entries)}
+    if '项目日报/'+day+'.md' not in entries:
+        raise ValueError('请先核对并跟踪同名日报')
+    if paired(data,day) is not None:
+        return dict(counts,口径='双卷复盘')
     data=json.loads((docs/'study-data.js').read_text('utf8').split('window.moldStudy = ',1)[1].strip().rstrip(';'))
     with (root/'案例/成型钢对照.csv').open(encoding='utf-8-sig',newline='') as f:
         rows=list(csv.DictReader(f))
@@ -45,8 +83,7 @@ def snapshot(day):
         if (p['geo'],done,slots)!=(int(row['几何分']),int(row['已交点数']),int(row['适用点数'])):
             raise ValueError(p['name'])
         bins[(p['geo'],pct)]+=1
-    return {'日期':day,'文档数':len(entries),'知识库内文档':sum(p.startswith('知识库/') for p in entries),
-            'Wiki正文':sum(p.startswith('知识库/wiki/') and p not in ('知识库/wiki/index.md','知识库/wiki/log.md') for p in entries),
+    return {**counts,
             '本批件数':len(rows),'六项有记录':[len(v) for v in hit],
             '几何分与覆盖率及件数':[[g,c,n] for (g,c),n in sorted(bins.items())]}
 
@@ -54,13 +91,14 @@ def snapshot(day):
 def draw(history_data,mobile=False):
     days=history_data['日报']
     last=days[-1]
-    counts=last['六项有记录']
-    number=last['本批件数']
-    groups=last['几何分与覆盖率及件数']
-    full=sum(n for g,c,n in groups if g==100)
-    below=sum(n for g,c,n in groups if g==100 and c<50)
-    average=sum(g*n for g,c,n in groups)/number
-    cover=sum(counts)/30*100
+    pair=paired(history_data,last['日期'])
+    if not pair:
+        counts=last['六项有记录']
+        number=last['本批件数']
+        groups=last['几何分与覆盖率及件数']
+        full=sum(n for g,c,n in groups if g==100)
+        below=sum(n for g,c,n in groups if g==100 and c<50)
+        average=sum(g*n for g,c,n in groups)/number
     W,H=(570,1294) if mobile else (1160,698)
     ink='#102e41';muted='#465f70';jade='#007162';orange='#ad481f'
     out=[f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="项目日报，六项学习覆盖、文档增长和产品复核分布">',
@@ -78,6 +116,8 @@ def draw(history_data,mobile=False):
         box(x+23,y+23,6,23,jade,3)
         text(x+40,y+42,label,21,ink,700)
         text(x+517,y+42,title,18,jade,700,'end')
+    if pair:
+        out[0]=out[0].replace('产品复核分布','分档复盘与首答对比')
     box(0,0,W,H,'#e9f0f3',18)
     box(0,0,W,78,'#09263b',16);box(0,48,W,30,'#09263b',0)
     text(24,49,'开模学习进展',27,'#ffffff',700)
@@ -125,7 +165,7 @@ def draw(history_data,mobile=False):
             text(xx,yy+21 if j else yy-10,v[key],16,color,700,'middle')
     text(x+23,y+257,'首个日结为基线。横线表示当天无记录。' if len(days)==1 else 'Wiki 正文已计入仓库总数。缺报日留空，折线断开。',16,muted)
     x,y=start(1)
-    card(x,y,'六项学习覆盖',f"当日 {sum(counts)}/30 项有实例")
+    card(x,y,'六项学习覆盖','当日无同口径记录' if pair else f"当日 {sum(counts)}/30 项有实例")
     for i,v in enumerate(week):
         xx=x+153+i*56
         text(xx,y+70,v.strftime('%m/%d'),14,muted if slots[i] else '#8296a2',550,'middle')
@@ -135,11 +175,45 @@ def draw(history_data,mobile=False):
         text(x+22,yy+6,axis,17,ink,550)
         for i,v in enumerate(slots):
             xx=x+153+i*56
-            n=v['六项有记录'][k] if v else None
-            box(xx-25,yy-11,50,22,colors[n] if v else '#f3f6f8',4)
-            text(xx,yy+5,f'{n}/5' if v else '–',15,('#fff' if n>=4 else ink) if v else '#9aadb7',600,'middle')
-    text(x+23,y+256,'每列一天。0/5 表示本批无实例，横线表示无日结。',16,muted)
+            n=v['六项有记录'][k] if v and '六项有记录' in v else None
+            box(xx-25,yy-11,50,22,colors[n] if n is not None else '#f3f6f8',4)
+            text(xx,yy+5,f'{n}/5' if n is not None else '–',15,('#fff' if n>=4 else ink) if n is not None else '#9aadb7',600,'middle')
+    text(x+23,y+256,'横线表示没有同口径记录。0/5 表示已查但无实例。' if any(v and '口径' in v for v in slots) else '每列一天。0/5 表示本批无实例，横线表示无日结。',16,muted)
     x,y=start(2)
+    if pair:
+        grade=pair['完成']
+        total=pair['合计']
+        samples=pair['分母']
+        card(x,y,'难、中、易分档复盘',f'核清 {total} / 实作 {samples} 件')
+        for i,name in enumerate('难中易'):
+            yy=y+87+48*i
+            n=pair['实作'][i]
+            text(x+24,yy+6,name,18,ink,700)
+            if n:
+                box(x+68,yy-9,310,18,'#e1eaef',6)
+                if grade[i]:
+                    box(x+68,yy-9,round(310*grade[i]/n,2),18,jade,6)
+            label=f'{grade[i]} / {n} 件' if n else '没有实作'
+            text(x+510,yy+6,label,18,ink,650,'end')
+        failures=pair['查清失败']
+        line(x+24,y+214,x+516,y+214)
+        text(x+24,y+251,f'通过 {total-failures} 件　查清失败 {failures} 件　尚未核清 {samples-total} 件',17,muted,600)
+        x,y=start(3)
+        card(x,y,'首答核清项对比',f'每组 {samples} 件 × 5 项')
+        for i,(k,label) in enumerate([('对照','只读题'),('方法','加读复盘')]):
+            yy=y+89+45*i
+            n=pair[k]
+            text(x+24,yy+5,label,17,ink,600)
+            if samples:
+                box(x+117,yy-8,259,16,'#e1eaef',5)
+                if n:
+                    box(x+117,yy-8,round(259*n/(5*samples),2),16,'#416c85' if not i else jade,5)
+            text(x+515,yy+5,f'{n} / {5*samples}' if samples else '未评',18,ink,700,'end')
+        line(x+24,y+165,x+516,y+165)
+        delta=pair['方法']-pair['对照']
+        text(x+24,y+207,f"新增核清 {pair['新增核清']} 项　转未决 {pair['转未决']} 项　净变化 {delta:+d}",18,orange if delta<0 else ink,650)
+        text(x+24,y+253,'同一处几何问题可牵动多项。首答结果不计入正式盲测。',16,muted)
+        return '\n'.join(out+['</svg>',''])
     card(x,y,'逐件分布',f'{number} 件 · 圆内为件数')
     scores=sorted({g for g,c,n in groups},reverse=True)
     levels=sorted({c for g,c,n in groups})
@@ -197,7 +271,7 @@ def shift_reports(data, last_day):
     by_day={}
     previous=None
     for i,row in enumerate(rows):
-        if not isinstance(row,dict) or set(row)!=fields:
+        if not isinstance(row,dict) or set(row) not in (fields,fields|{'双卷'}):
             raise ValueError('班报字段缺失或多余')
         key,kind,note=row['日期'],row['班次'],row['要点']
         if not isinstance(key,str) or date.fromisoformat(key).isoformat()!=key or kind not in shifts:
@@ -217,6 +291,8 @@ def shift_reports(data, last_day):
         by_day.setdefault(key,{})[kind]=(sum(v for v in counts if v is not None),
             ' / '.join('—' if v is None else str(v) for v in counts),note.strip())
 
+    for key in by_day:
+        paired(data,key)
     end=date.fromisoformat(max(last_day,rows[-1]['日期']))
     week=[(end-timedelta(days=i)).isoformat() for i in range(7)]
     title='近七天新增复盘'
@@ -253,12 +329,16 @@ def build(data):
         key=row['日期']
         if date.fromisoformat(key).isoformat()!=key or not 0<=row['Wiki正文']<=row['文档数']:
             raise ValueError('日期或文档总数有误')
-        axes=row['六项有记录']
-        bins=row['几何分与覆盖率及件数']
-        if len(axes)!=6 or not all(type(i)==int and 0<=i<=5 for i in axes):
-            raise ValueError('每项应为 0 到 5 个记录')
-        if not bins or sum(n for _,_,n in bins)!=row['本批件数'] or not all(n>0 and 0<=g<=100 and 0<=p<=100 for g,p,n in bins):
-            raise ValueError('产品分组与件数不一致')
+        if paired(data,key):
+            if row.get('口径')!='双卷复盘' or any(k in row for k in ('本批件数','六项有记录','几何分与覆盖率及件数')):
+                raise ValueError('双卷复盘不能重复填入历史逐件成绩')
+        else:
+            axes=row['六项有记录']
+            bins=row['几何分与覆盖率及件数']
+            if len(axes)!=6 or not all(type(i)==int and 0<=i<=5 for i in axes):
+                raise ValueError('每项应为 0 到 5 个记录')
+            if not bins or sum(n for _,_,n in bins)!=row['本批件数'] or not all(n>0 and 0<=g<=100 and 0<=p<=100 for g,p,n in bins):
+                raise ValueError('产品分组与件数不一致')
         body=(history.parent/(key+'.md')).read_text('utf8')
         lines=[s.removeprefix('**今日结论**').strip() for s in body.splitlines() if s.startswith('**今日结论**')]
         if len(lines)!=1 or not lines[0] or any(x in lines[0] for x in '<>[]|'):
@@ -280,11 +360,17 @@ def build(data):
         latest=i==len(days)-1
         base='daily' if latest else 'history/'+key
         for suffix,mobile in [('',False),('-mobile',True)]:
-            files[docs/(base+suffix+'.svg')]=draw({'日报':days[max(0,i-6):i+1]},mobile)
-        avg=sum(g*n for g,_,n in row['几何分与覆盖率及件数'])/row['本批件数']
-        history_rows.append(f"| [{key}]({key}.md) | {number(i,'文档数')} | {number(i,'Wiki正文')} | {sum(row['六项有记录'])}/30 | {row['本批件数']} | {avg:.1f} | [看图](../docs/{base}.svg) |")
-        summary=(f"仓库 {number(i,'文档数')} 篇　·　Wiki 正文 {number(i,'Wiki正文')} 篇　·　"
-                 f"六项覆盖 {sum(row['六项有记录'])}/30　·　{row['本批件数']} 件几何均分 {avg:.1f}")
+            files[docs/(base+suffix+'.svg')]=draw({'日报':days[max(0,i-6):i+1], '班报':data.get('班报',[])},mobile)
+        pair=paired(data,key)
+        if pair:
+            cells='— | — | —'
+            outcome=f"完成复盘 {pair['合计']} / 实作 {pair['分母']} 件"
+        else:
+            avg=sum(g*n for g,_,n in row['几何分与覆盖率及件数'])/row['本批件数']
+            cells=f"{sum(row['六项有记录'])}/30 | {row['本批件数']} | {avg:.1f}"
+            outcome=f"六项覆盖 {sum(row['六项有记录'])}/30　·　{row['本批件数']} 件几何均分 {avg:.1f}"
+        history_rows.append(f"| [{key}]({key}.md) | {number(i,'文档数')} | {number(i,'Wiki正文')} | {cells} | [看图](../docs/{base}.svg) |")
+        summary=f"仓库 {number(i,'文档数')} 篇　·　Wiki 正文 {number(i,'Wiki正文')} 篇　·　{outcome}"
         strip.append(f'<div class="dayFlash"{" hidden" if not latest else ""}><time>{key}</time>'
                      f'<span>{escape(notes[key])}</span></div>')
         link=f'项目日报/{key}.md'
@@ -303,10 +389,10 @@ def build(data):
 
 <picture>
   <source media="(max-width: 680px)" srcset="docs/daily-mobile.svg">
-  <img width="100%" src="docs/daily.svg" alt="最近七天的仓库文档、Wiki 正文、六项学习覆盖和本批产品分布。缺报日期不填零。">
+  <img width="100%" src="docs/daily.svg" alt="最近七天的仓库文档、Wiki 正文、六项学习覆盖和当日复盘。缺报日期不填零。">
 </picture>
 
-**上排读历史，下排看最新一批。** 每天一列，首份日结作为基线，括号里的增减与上一份日结比较。六项显示哪些设计检查有实例，正式盲测单独核验。
+**上排读历史，下排看当日复盘。** 每天一列。缺少同口径的六项学习记录时留空。双卷复盘按产品计件，首答按每件五项几何检查计数，正式盲测另列。
 
 ### 每天学到什么
 
@@ -315,9 +401,9 @@ def build(data):
 [滚动看日报](https://498600589-byte.github.io/mold-design-agent/#reports) · [历日增减表](项目日报/README.md) · [逐件差异](案例/成型钢对照.md) · [逐帧 CSV](docs/逐帧对照.csv) · [统计底表](项目日报/每日统计.json)''')
     files[pages]=rewrite(pages.read_text('utf8'),'project-day',f'''<section class="wrap" id="reports" aria-label="开模学习进展">
 <div class="dayRoll"><b>每日复盘</b><div id="dayStrip">{''.join(strip)}</div><button type="button" id="rollPause" hidden>暂停滚动</button></div>{shift_html}
-<picture class="dailyChart"><source media="(max-width:680px)" srcset="daily-mobile.svg"><img src="daily.svg" width="100%" alt="最近七天的仓库文档和六项学习覆盖，以及最新一批产品的分布和几何得分。"></picture>
+<picture class="dailyChart"><source media="(max-width:680px)" srcset="daily-mobile.svg"><img src="daily.svg" width="100%" alt="最近七天的仓库文档和六项学习覆盖，以及当日复盘。"></picture>
 <div class="dayFeed"><h2>每天学到什么</h2>
-<p>按北京时间汇总，最新一份在最上方。括号里是相对上一份日结的变化。正式成绩见独立盲测记录。</p>
+<p>按北京时间汇总，最新一份在最上方。括号里是相对上一份日结的变化。首答每件检查五项，正式成绩见独立盲测记录。</p>
 {''.join(feed)}</div>
 <div class="studyLinks"><a class="link" href="../项目日报/README.md" data-path="项目日报/README.md">历次日报与盲测 ↗</a><a class="link" href="#learning">查看六项学习图 ↓</a><a class="link" href="https://github.com/498600589-byte/mold-design-agent/archive/refs/heads/main.zip">下载项目 ↓</a></div>
 <p><b>51 件复盘</b>　<a class="link" href="frames.html">打开逐帧对照</a>，按产品名称选件，点「下一帧」看我方动作。切到「双方单退」对照几何试退。原模只提供合模模型，未提供真实动作记录。</p>
@@ -330,7 +416,7 @@ if __name__=='__main__':
     args=parser.parse_args()
     data=json.loads(history.read_text('utf8'))
     if args.日期:
-        row=snapshot(args.日期)
+        row=snapshot(args.日期,data)
         old=data['日报']
         if old and old[-1]['日期']>args.日期:
             raise ValueError('不能用新口径倒填历史')

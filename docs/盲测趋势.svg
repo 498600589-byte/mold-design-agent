@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="426" viewBox="0 0 1024 426">
+<rect width="1024" height="426" rx="18" fill="#f2f7f8"/>
+<g font-family="Microsoft YaHei,Noto Sans CJK SC,sans-serif" fill="#143449">
+<text x="25" y="32" text-anchor="start" fill="#16394a" font-size="19">逐轮盲测  /  最近十二轮</text>
+<text x="995" y="31" text-anchor="end" fill="#42616f" font-size="15">每行 0 至 100 分    ·    空白为未评    ·    初审单列</text>
+<path d="M548 66V402" stroke="#c3d6db" stroke-dasharray="3 4"/>
+<text x="548" y="58" text-anchor="middle" fill="#44626e" font-size="14">第1轮</text>
+<text x="25" y="95" text-anchor="start" fill="#08786c" font-size="17">分型与倒扣</text>
+<path d="M126 110H1005" stroke="#d5e3e7"/>
+<text x="548" y="95" text-anchor="middle" fill="#526e7b" font-size="14">未评</text>
+<text x="25" y="143" text-anchor="start" fill="#485ca7" font-size="17">行位</text>
+<path d="M126 158H1005" stroke="#d5e3e7"/>
+<text x="548" y="143" text-anchor="middle" fill="#526e7b" font-size="14">未评</text>
+<text x="25" y="191" text-anchor="start" fill="#a25025" font-size="17">斜顶</text>
+<path d="M126 206H1005" stroke="#d5e3e7"/>
+<text x="548" y="191" text-anchor="middle" fill="#526e7b" font-size="14">未评</text>
+<text x="25" y="239" text-anchor="start" fill="#804494" font-size="17">顶出</text>
+<path d="M126 254H1005" stroke="#d5e3e7"/>
+<text x="548" y="239" text-anchor="middle" fill="#526e7b" font-size="14">未评</text>
+<text x="25" y="287" text-anchor="start" fill="#b43f50" font-size="17">进胶</text>
+<path d="M126 302H1005" stroke="#d5e3e7"/>
+<text x="548" y="287" text-anchor="middle" fill="#526e7b" font-size="14">未评</text>
+<text x="25" y="335" text-anchor="start" fill="#326b87" font-size="17">水路</text>
+<path d="M126 350H1005" stroke="#d5e3e7"/>
+<text x="548" y="335" text-anchor="middle" fill="#526e7b" font-size="14">未评</text>
+<text x="25" y="383" text-anchor="start" fill="#1e5467" font-size="17">陌生件初审</text>
+<path d="M126 398H1005" stroke="#d5e3e7"/>
+<circle cx="548" cy="368.8325" r="4" fill="#1e5467"/>
+<text x="548" y="362.8325" text-anchor="middle" fill="#1e5467" font-size="12">96.67</text>
+</g></svg>
