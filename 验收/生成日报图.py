@@ -7,11 +7,48 @@ import argparse
 import csv
 import json
 import math
+import re
 import subprocess
 
 root = Path(__file__).resolve().parents[1]
 docs = root / 'docs'
 history = root / '项目日报/每日统计.json'
+AXES = ('分型与倒扣','行位','斜顶','顶出','进胶','水路')
+STAGES = ('待补','未涉及','不适用','研读','比选','核查','复验')
+PRACTICE = '产品实战'
+
+
+def practice(body):
+    """只收公开日报上可见的汇总。每项记录所做的事，不换算能力分。"""
+    rows=body.splitlines()
+    def field(name):
+        tag=f'**{name}**'
+        values=[r[len(tag):].strip() for r in rows if r.startswith(tag)]
+        if len(values)!=1 or not values[0]:
+            raise ValueError(f'请核对日报中的「{name}」')
+        return values[0]
+    m=re.fullmatch(r'新增 (\d+) 套 · 其中复盘完成 (\d+) 套 · 旧案复查 (\d+) 套',field(PRACTICE))
+    if not m:
+        raise ValueError('请按模板填写产品实战统计')
+    new,done,old=map(int,m.groups())
+    if done>new or new>5:
+        raise ValueError('复盘完成数不能大于新增数，每日最多五套独立新产品')
+    stages={}
+    for row in rows:
+        if not row.startswith('|'):
+            continue
+        cells=[x.strip() for x in row.strip('|').split('|')]
+        if cells[0] not in AXES:
+            continue
+        if len(cells)!=3 or cells[0] in stages or cells[1] not in STAGES or not cells[2]:
+            raise ValueError('方向表存在重复、阶段不明或缺少依据')
+        stages[cells[0]]=cells[1]
+    if tuple(stages)!=AXES:
+        raise ValueError('按模板顺序填写全部六个方向')
+    review=[field(k) for k in ('改动','发现','再验')]
+    if any(len(s)>19 or any(c in s for c in '<>[]|') for s in review):
+        raise ValueError('请用不超过 19 字的纯文本概括改动、发现、再验')
+    return dict(口径=PRACTICE,新增=new,复盘完成=done,旧案复查=old,六项阶段=list(stages.values()),复盘要点=review)
 
 
 
@@ -58,8 +95,13 @@ def snapshot(day, data):
             'Wiki正文':sum(p.startswith('知识库/wiki/') and p not in ('知识库/wiki/index.md','知识库/wiki/log.md') for p in entries)}
     if '项目日报/'+day+'.md' not in entries:
         raise ValueError('请先核对并跟踪同名日报')
+    body=(history.parent/(day+'.md')).read_text('utf8')
     if paired(data,day) is not None:
+        if '**产品实战**' in body:
+            raise ValueError('不能混用双卷和产品实战')
         return dict(counts,口径='双卷复盘')
+    if day!='2026-12-29':
+        return {**counts,**practice(body)}
     data=json.loads((docs/'study-data.js').read_text('utf8').split('window.moldStudy = ',1)[1].strip().rstrip(';'))
     with (root/'案例/成型钢对照.csv').open(encoding='utf-8-sig',newline='') as f:
         rows=list(csv.DictReader(f))
@@ -92,7 +134,8 @@ def draw(history_data,mobile=False):
     days=history_data['日报']
     last=days[-1]
     pair=paired(history_data,last['日期'])
-    if not pair:
+    practical=last.get('口径')==PRACTICE
+    if not pair and not practical:
         counts=last['六项有记录']
         number=last['本批件数']
         groups=last['几何分与覆盖率及件数']
@@ -165,19 +208,54 @@ def draw(history_data,mobile=False):
             text(xx,yy+21 if j else yy-10,v[key],16,color,700,'middle')
     text(x+23,y+257,'首个日结为基线。横线表示当天无记录。' if len(days)==1 else 'Wiki 正文已计入仓库总数。缺报日留空，折线断开。',16,muted)
     x,y=start(1)
-    card(x,y,'六项学习覆盖','当日无同口径记录' if pair else f"当日 {sum(counts)}/30 项有实例")
+    if practical:
+        out[0]=out[0].replace('六项学习覆盖和产品复核分布','六项学习阶段和每日新方案复盘')
+        card(x,y,'六项学习记录','阶段不代表得分')
+    else:
+        card(x,y,'六项学习覆盖','当日无同口径记录' if pair else f"当日 {sum(counts)}/30 项有实例")
     for i,v in enumerate(week):
         xx=x+153+i*56
         text(xx,y+70,v.strftime('%m/%d'),14,muted if slots[i] else '#8296a2',550,'middle')
     colors=['#e7ecef','#cfede8','#a6dfd2','#61bca6','#168979',jade]
-    for k,axis in enumerate(['分型与倒扣','行位','斜顶','顶出','进胶','水路']):
+    for k,axis in enumerate(AXES):
         yy=y+89+26*k
         text(x+22,yy+6,axis,17,ink,550)
         for i,v in enumerate(slots):
             xx=x+153+i*56
+            if v and '六项阶段' in v:
+                stage=v['六项阶段'][k]
+                bg,fg=([('#faead9',orange),('#edf1f4',muted),('#edf1f4',muted),
+                        ('#e2edf9','#294b77'),('#cfede8',jade),(jade,'#fff'),('#184c64','#fff')][STAGES.index(stage)])
+                box(xx-25,yy-11,50,22,bg,4)
+                text(xx,yy+5,stage,14,fg,600,'middle')
+                continue
             n=v['六项有记录'][k] if v and '六项有记录' in v else None
             box(xx-25,yy-11,50,22,colors[n] if n is not None else '#f3f6f8',4)
             text(xx,yy+5,f'{n}/5' if n is not None else '–',15,('#fff' if n>=4 else ink) if n is not None else '#9aadb7',600,'middle')
+    if practical:
+        text(x+23,y+256,'文字表示当天做了什么。分数形式仅指历史检查点覆盖。',16,muted)
+        x,y=start(2)
+        card(x,y,'新方案复盘',f"当日新增 {last['新增']} 套 · 旧案 {last['旧案复查']} 套")
+        for i,v in enumerate(slots):
+            xx=x+45+i*75
+            text(xx,y+207,week[i].strftime('%m/%d'),15,muted,550,'middle')
+            if not v or v.get('口径')!=PRACTICE:
+                text(xx,y+150,'—',17,'#8296a2',550,'middle')
+                continue
+            n,d=v['新增'],v['复盘完成']
+            for j in range(5):
+                box(xx-20,y+165-18*j,40,14,jade if j<d else '#89a6bd' if j<n else '#eaf0f4',3)
+            text(xx,y+77,f'{d}/{n}' if n else '无新增',15,ink,650,'middle')
+        text(x+23,y+252,'已复盘 / 新增套数。旧案另计，横线表示无同口径记录。',16,muted)
+        x,y=start(3)
+        card(x,y,'今天带走什么','见当日日报')
+        for j,(label,msg) in enumerate(zip(('改动','发现','再验'),last['复盘要点'])):
+            yy=y+85+53*j
+            text(x+24,yy,label,17,jade,700)
+            text(x+89,yy,msg,19,ink,550)
+        line(x+24,y+216,x+516,y+216)
+        text(x+24,y+251,'核查可发现问题。复盘完成不等于生产验证通过。',16,muted)
+        return '\n'.join(out+['</svg>',''])
     text(x+23,y+256,'横线表示没有同口径记录。0/5 表示已查但无实例。' if any(v and '口径' in v for v in slots) else '每列一天。0/5 表示本批无实例，横线表示无日结。',16,muted)
     x,y=start(2)
     if pair:
@@ -329,7 +407,14 @@ def build(data):
         key=row['日期']
         if date.fromisoformat(key).isoformat()!=key or not 0<=row['Wiki正文']<=row['文档数']:
             raise ValueError('日期或文档总数有误')
-        if paired(data,key):
+        body=(history.parent/(key+'.md')).read_text('utf8')
+        if row.get('口径')==PRACTICE:
+            expected=practice(body)
+            if (any(r['日期']==key for r in data.get('班报',[])) or
+                any(row.get(k)!=v for k,v in expected.items()) or
+                set(row)!=set(expected)|{'日期','文档数','知识库内文档','Wiki正文'}):
+                raise ValueError('产品实战与日报不符，或混用了旧成绩')
+        elif paired(data,key):
             if row.get('口径')!='双卷复盘' or any(k in row for k in ('本批件数','六项有记录','几何分与覆盖率及件数')):
                 raise ValueError('双卷复盘不能重复填入历史逐件成绩')
         else:
@@ -339,14 +424,13 @@ def build(data):
                 raise ValueError('每项应为 0 到 5 个记录')
             if not bins or sum(n for _,_,n in bins)!=row['本批件数'] or not all(n>0 and 0<=g<=100 and 0<=p<=100 for g,p,n in bins):
                 raise ValueError('产品分组与件数不一致')
-        body=(history.parent/(key+'.md')).read_text('utf8')
         lines=[s.removeprefix('**今日结论**').strip() for s in body.splitlines() if s.startswith('**今日结论**')]
         if len(lines)!=1 or not lines[0] or any(x in lines[0] for x in '<>[]|'):
             raise ValueError('日报应写一行纯文本的今日结论')
         notes[key]=lines[0]
     files={}
     strip,feed,markdown=[],[],[]
-    history_rows=['| 北京日期 | 仓库文档 | Wiki 正文 | 六项有实例 | 本批件数 | 几何均分 | 当日图 |',
+    history_rows=['| 北京日期 | 仓库文档 | Wiki 正文 | 六项学习 | 本批件数 | 几何均分 | 当日图 |',
                   '|---|---:|---:|---:|---:|---:|---|']
     def number(i,k):
         v=days[i][k]
@@ -362,7 +446,10 @@ def build(data):
         for suffix,mobile in [('',False),('-mobile',True)]:
             files[docs/(base+suffix+'.svg')]=draw({'日报':days[max(0,i-6):i+1], '班报':data.get('班报',[])},mobile)
         pair=paired(data,key)
-        if pair:
+        if row.get('口径')==PRACTICE:
+            cells=f"见阶段图 | 新增 {row['新增']} 套 | —"
+            outcome=f"新方案 {row['新增']} 套，已复盘 {row['复盘完成']} 套，另复查旧案 {row['旧案复查']} 套"
+        elif pair:
             cells='— | — | —'
             outcome=f"完成复盘 {pair['合计']} / 实作 {pair['分母']} 件"
         else:
@@ -379,20 +466,29 @@ def build(data):
                 f'<div><p>{escape(notes[key])}</p><span>{summary}</span></div></article>')
         feed.append(detail)
         markdown.append(f"**[{key}]({link})**　{notes[key]}\n\n{summary}　[看当日图](docs/{base}.svg)")
-    weekly,shift_html,all_shifts=shift_reports(data,dates[-1])
+    practical=days[-1].get('口径')==PRACTICE
+    shifts=data.get('班报',[])
+    anchor=shifts[-1]['日期'] if practical and shifts else dates[-1]
+    weekly,shift_html,all_shifts=shift_reports(data,anchor)
+    if practical:
+        weekly=shift_html=''
+        all_shifts=all_shifts.replace('近七天新增复盘','历史双班复盘')
     files_out='\n\n'.join(markdown)
     readme=root/'README.md'
     pages=docs/'index.html'
     archive=history.parent/'README.md'
     files[archive]=rewrite(archive.read_text('utf8'),'daily-history','\n'+'\n'.join(history_rows)+all_shifts+'\n')
+    headline=f"[{dates[-1]} · 读最新日报](项目日报/{dates[-1]}.md)　{notes[dates[-1]]}" if practical else ''
     files[readme]=rewrite(readme.read_text('utf8'),'project-day',f'''## 开模学习进展 · 每日趋势{weekly}
+
+{headline}
 
 <picture>
   <source media="(max-width: 680px)" srcset="docs/daily-mobile.svg">
   <img width="100%" src="docs/daily.svg" alt="最近七天的仓库文档、Wiki 正文、六项学习覆盖和当日复盘。缺报日期不填零。">
 </picture>
 
-**上排读历史，下排看当日复盘。** 每天一列。缺少同口径的六项学习记录时留空。双卷复盘按产品计件，首答按每件五项几何检查计数，正式盲测另列。
+**上排看历史，下排看当天复盘。** 六个方向记录当日做了什么。新方案按独立产品家族计数，复查旧案另列。历史分数形式表示检查点覆盖。正式盲测独立计分。
 
 ### 每天学到什么
 
@@ -403,7 +499,7 @@ def build(data):
 <div class="dayRoll"><b>每日复盘</b><div id="dayStrip">{''.join(strip)}</div><button type="button" id="rollPause" hidden>暂停滚动</button></div>{shift_html}
 <picture class="dailyChart"><source media="(max-width:680px)" srcset="daily-mobile.svg"><img src="daily.svg" width="100%" alt="最近七天的仓库文档和六项学习覆盖，以及当日复盘。"></picture>
 <div class="dayFeed"><h2>每天学到什么</h2>
-<p>按北京时间汇总，最新一份在最上方。括号里是相对上一份日结的变化。首答每件检查五项，正式成绩见独立盲测记录。</p>
+<p>按北京时间汇总，最新一份在最上方。括号里是相对上一份日结的变化。同族改版不重复计数，六项学习记录与正式盲测分开。</p>
 {''.join(feed)}</div>
 <div class="studyLinks"><a class="link" href="../项目日报/README.md" data-path="项目日报/README.md">历次日报与盲测 ↗</a><a class="link" href="#learning">查看六项学习图 ↓</a><a class="link" href="https://github.com/498600589-byte/mold-design-agent/archive/refs/heads/main.zip">下载项目 ↓</a></div>
 <p><b>51 件复盘</b>　<a class="link" href="frames.html">打开逐帧对照</a>，按产品名称选件，点「下一帧」看我方动作。切到「双方单退」对照几何试退。原模只提供合模模型，未提供真实动作记录。</p>
