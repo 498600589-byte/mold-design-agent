@@ -16,6 +16,7 @@ history = root / '项目日报/每日统计.json'
 AXES = ('分型与倒扣','行位','斜顶','顶出','进胶','水路')
 STAGES = ('待补','未涉及','不适用','研读','比选','核查','复验')
 PRACTICE = '产品实战'
+EXAMPLE = '公开算例'
 
 
 def practice(body):
@@ -27,12 +28,33 @@ def practice(body):
         if len(values)!=1 or not values[0]:
             raise ValueError(f'请核对日报中的「{name}」')
         return values[0]
-    m=re.fullmatch(r'新增 (\d+) 套 · 其中复盘完成 (\d+) 套 · 旧案复查 (\d+) 套',field(PRACTICE))
-    if not m:
-        raise ValueError('请按模板填写产品实战统计')
-    new,done,old=map(int,m.groups())
-    if done>new or new>5:
-        raise ValueError('复盘完成数不能大于新增数，每日最多五套独立新产品')
+    if any(row.startswith('**公开算例**') for row in rows):
+        if any(row.startswith('**产品实战**') for row in rows):
+            raise ValueError('算例和产品套数须分别统计')
+        title=field(EXAMPLE)
+        if len(title)>16 or any(c in title for c in '<>[]|'):
+            raise ValueError('算例指标须是含单位的简短纯文本')
+        samples=[]
+        for row in rows:
+            if not row.startswith('|'):
+                continue
+            cells=[v.strip() for v in row.strip('|').split('|')]
+            if len(cells)==4 and cells[0] not in ('方案','---') and cells[0] not in AXES:
+                label,value=cells[:2]
+                if not re.fullmatch(r'[一-鿿A-Za-z0-9]{1,7}',label) or not re.fullmatch(r'[0-9]{1,5}(?:[.][0-9]{1,2})?',value) or float(value)<=0:
+                    raise ValueError('核对算例方案名和正数值')
+                samples.append([label,value])
+        if len(samples)!=3 or len({v[0] for v in samples})!=3:
+            raise ValueError('请列出三组不同的算例方案')
+        result=dict(口径=EXAMPLE,指标=title,对比=samples)
+    else:
+        m=re.fullmatch(r'新增 (\d+) 套 · 其中复盘完成 (\d+) 套 · 旧案复查 (\d+) 套',field(PRACTICE))
+        if not m:
+            raise ValueError('请按模板填写产品实战统计')
+        new,done,old=map(int,m.groups())
+        if done>new or new>5:
+            raise ValueError('复盘完成数不能大于新增数，每日最多五套独立新产品')
+        result=dict(口径=PRACTICE,新增=new,复盘完成=done,旧案复查=old)
     stages={}
     for row in rows:
         if not row.startswith('|'):
@@ -48,7 +70,7 @@ def practice(body):
     review=[field(k) for k in ('改动','发现','再验')]
     if any(len(s)>19 or any(c in s for c in '<>[]|') for s in review):
         raise ValueError('请用不超过 19 字的纯文本概括改动、发现、再验')
-    return dict(口径=PRACTICE,新增=new,复盘完成=done,旧案复查=old,六项阶段=list(stages.values()),复盘要点=review)
+    return dict(result,六项阶段=list(stages.values()),复盘要点=review)
 
 
 
@@ -97,7 +119,7 @@ def snapshot(day, data):
         raise ValueError('请先核对并跟踪同名日报')
     body=(history.parent/(day+'.md')).read_text('utf8')
     if paired(data,day) is not None:
-        if '**产品实战**' in body:
+        if '**产品实战**' in body or '**公开算例**' in body:
             raise ValueError('不能混用双卷和产品实战')
         return dict(counts,口径='双卷复盘')
     if day!='2026-12-29':
@@ -134,7 +156,7 @@ def draw(history_data,mobile=False):
     days=history_data['日报']
     last=days[-1]
     pair=paired(history_data,last['日期'])
-    practical=last.get('口径')==PRACTICE
+    practical=last.get('口径') in (PRACTICE,EXAMPLE)
     if not pair and not practical:
         counts=last['六项有记录']
         number=last['本批件数']
@@ -235,18 +257,30 @@ def draw(history_data,mobile=False):
     if practical:
         text(x+23,y+256,'文字表示当天做了什么。分数形式仅指历史检查点覆盖。',16,muted)
         x,y=start(2)
-        card(x,y,'新方案复盘',f"当日新增 {last['新增']} 套 · 旧案 {last['旧案复查']} 套")
-        for i,v in enumerate(slots):
-            xx=x+45+i*75
-            text(xx,y+207,week[i].strftime('%m/%d'),15,muted,550,'middle')
-            if not v or v.get('口径')!=PRACTICE:
-                text(xx,y+150,'—',17,'#8296a2',550,'middle')
-                continue
-            n,d=v['新增'],v['复盘完成']
-            for j in range(5):
-                box(xx-20,y+165-18*j,40,14,jade if j<d else '#89a6bd' if j<n else '#eaf0f4',3)
-            text(xx,y+77,f'{d}/{n}' if n else '无新增',15,ink,650,'middle')
-        text(x+23,y+252,'已复盘 / 新增套数。旧案另计，横线表示无同口径记录。',16,muted)
+        if last['口径']==EXAMPLE:
+            out[0]=out[0].replace('六项学习覆盖、文档增长和产品复核分布','六项学习阶段、文档增长和公开算例')
+            card(x,y,'公开算例',last['指标'])
+            largest=max(float(v) for _,v in last['对比'])
+            for j,(name,val) in enumerate(last['对比']):
+                yy=y+88+j*51
+                text(x+24,yy,name,17,ink,600)
+                box(x+160,yy-14,264,14,'#e9f0f3',6)
+                box(x+160,yy-14,round(264*float(val)/largest,2),14,jade,6)
+                text(x+514,yy,val,18,ink,650,'end')
+            text(x+23,y+252,'同一组假设下比较三种方案。算例不计入实战套数。',16,muted)
+        else:
+            card(x,y,'新方案复盘',f"当日新增 {last['新增']} 套 · 旧案 {last['旧案复查']} 套")
+            for i,v in enumerate(slots):
+                xx=x+45+i*75
+                text(xx,y+207,week[i].strftime('%m/%d'),15,muted,550,'middle')
+                if not v or v.get('口径')!=PRACTICE:
+                    text(xx,y+150,'—',17,'#8296a2',550,'middle')
+                    continue
+                n,d=v['新增'],v['复盘完成']
+                for j in range(5):
+                    box(xx-20,y+165-18*j,40,14,jade if j<d else '#89a6bd' if j<n else '#eaf0f4',3)
+                text(xx,y+77,f'{d}/{n}' if n else '无新增',15,ink,650,'middle')
+            text(x+23,y+252,'已复盘 / 新增套数。旧案另计，横线表示无同口径记录。',16,muted)
         x,y=start(3)
         card(x,y,'今天带走什么','见当日日报')
         for j,(label,msg) in enumerate(zip(('改动','发现','再验'),last['复盘要点'])):
@@ -254,7 +288,8 @@ def draw(history_data,mobile=False):
             text(x+24,yy,label,17,jade,700)
             text(x+89,yy,msg,19,ink,550)
         line(x+24,y+216,x+516,y+216)
-        text(x+24,y+251,'核查可发现问题。复盘完成不等于生产验证通过。',16,muted)
+        hint='这里只比较理想条件，实际表现还要用产品和工艺验证。' if last['口径']==EXAMPLE else '核查可发现问题。复盘完成不等于生产验证通过。'
+        text(x+24,y+251,hint,16,muted)
         return '\n'.join(out+['</svg>',''])
     text(x+23,y+256,'横线表示没有同口径记录。0/5 表示已查但无实例。' if any(v and '口径' in v for v in slots) else '每列一天。0/5 表示本批无实例，横线表示无日结。',16,muted)
     x,y=start(2)
@@ -408,12 +443,12 @@ def build(data):
         if date.fromisoformat(key).isoformat()!=key or not 0<=row['Wiki正文']<=row['文档数']:
             raise ValueError('日期或文档总数有误')
         body=(history.parent/(key+'.md')).read_text('utf8')
-        if row.get('口径')==PRACTICE:
+        if row.get('口径') in (PRACTICE,EXAMPLE):
             expected=practice(body)
             if (any(r['日期']==key for r in data.get('班报',[])) or
                 any(row.get(k)!=v for k,v in expected.items()) or
                 set(row)!=set(expected)|{'日期','文档数','知识库内文档','Wiki正文'}):
-                raise ValueError('产品实战与日报不符，或混用了旧成绩')
+                raise ValueError('学习记录与日报不符，或混用了旧成绩')
         elif paired(data,key):
             if row.get('口径')!='双卷复盘' or any(k in row for k in ('本批件数','六项有记录','几何分与覆盖率及件数')):
                 raise ValueError('双卷复盘不能重复填入历史逐件成绩')
@@ -446,7 +481,10 @@ def build(data):
         for suffix,mobile in [('',False),('-mobile',True)]:
             files[docs/(base+suffix+'.svg')]=draw({'日报':days[max(0,i-6):i+1], '班报':data.get('班报',[])},mobile)
         pair=paired(data,key)
-        if row.get('口径')==PRACTICE:
+        if row.get('口径')==EXAMPLE:
+            cells="见阶段图 | — | —"
+            outcome=f"公开算例 · {row['指标']}，不计产品套数"
+        elif row.get('口径')==PRACTICE:
             cells=f"见阶段图 | 新增 {row['新增']} 套 | —"
             outcome=f"新方案 {row['新增']} 套，已复盘 {row['复盘完成']} 套，另复查旧案 {row['旧案复查']} 套"
         elif pair:
@@ -466,7 +504,7 @@ def build(data):
                 f'<div><p>{escape(notes[key])}</p><span>{summary}</span></div></article>')
         feed.append(detail)
         markdown.append(f"**[{key}]({link})**　{notes[key]}\n\n{summary}　[看当日图](docs/{base}.svg)")
-    practical=days[-1].get('口径')==PRACTICE
+    practical=days[-1].get('口径') in (PRACTICE,EXAMPLE)
     shifts=data.get('班报',[])
     anchor=shifts[-1]['日期'] if practical and shifts else dates[-1]
     weekly,shift_html,all_shifts=shift_reports(data,anchor)
@@ -488,7 +526,7 @@ def build(data):
   <img width="100%" src="docs/daily.svg" alt="最近七天的仓库文档、Wiki 正文、六项学习覆盖和当日复盘。缺报日期不填零。">
 </picture>
 
-**上排看历史，下排看当天复盘。** 六个方向记录当日做了什么。新方案按独立产品家族计数，复查旧案另列。历史分数形式表示检查点覆盖。正式盲测独立计分。
+**上排看历史，下排看当天复盘。** 六个方向记录当日做了什么。公开算例只比较方案，不计入实战套数。新方案按产品家族计数，复查旧案另列。历史分数形式表示检查点覆盖。正式盲测独立计分。
 
 ### 每天学到什么
 
