@@ -106,6 +106,18 @@ def paired(data, day):
     return dict(totals,实作=active,完成=done,合计=sum(done),分母=sum(active))
 
 
+def checklist(path):
+    """两班公开清单只代表检查点覆盖。首答与看过答案后的补练分别统计。"""
+    with (root/path).open(encoding='utf-8-sig',newline='') as f:
+        rows=list(csv.DictReader(f))
+    if (Counter(row['方向'] for row in rows)!={a:5 for a in AXES}
+        or len({(row['方向'],row['检查点']) for row in rows})!=30
+        or any(row['本批记录'] not in ('首答实例','开卷后补练','无实作证据') for row in rows)):
+        raise ValueError('清单须逐方向提供五个不重复的检查点和记录状态')
+    return {kind:[sum(row['方向']==k and row['本批记录']==kind for row in rows)
+                  for k in AXES] for kind in ('首答实例','开卷后补练')}
+
+
 def snapshot(day, data):
     date.fromisoformat(day)
     if not (root / '项目日报' / (day+'.md')).exists():
@@ -238,6 +250,7 @@ def draw(history_data,mobile=False):
     for i,v in enumerate(week):
         xx=x+153+i*56
         text(xx,y+70,v.strftime('%m/%d'),14,muted if slots[i] else '#8296a2',550,'middle')
+    supplements=history_data.get('补录清单',{})
     colors=['#e7ecef','#cfede8','#a6dfd2','#61bca6','#168979',jade]
     for k,axis in enumerate(AXES):
         yy=y+89+26*k
@@ -251,11 +264,23 @@ def draw(history_data,mobile=False):
                 box(xx-25,yy-11,50,22,bg,4)
                 text(xx,yy+5,stage,14,fg,600,'middle')
                 continue
-            n=v['六项有记录'][k] if v and '六项有记录' in v else None
+            supplement=supplements.get(v['日期']) if v else None
+            if supplement:
+                n=supplement['首答实例'][k]
+                add=supplement['开卷后补练'][k]
+                if add:
+                    box(xx-25,yy-11,50,22,'#e2edf9',4)
+                    text(xx,yy+5,f'{n}+补{add}',13,'#294b77',600,'middle')
+                    continue
+            else:
+                n=v['六项有记录'][k] if v and '六项有记录' in v else None
             box(xx-25,yy-11,50,22,colors[n] if n is not None else '#f3f6f8',4)
             text(xx,yy+5,f'{n}/5' if n is not None else '–',15,('#fff' if n>=4 else ink) if n is not None else '#9aadb7',600,'middle')
     if practical:
-        text(x+23,y+256,'文字表示当天做了什么。分数形式仅指历史检查点覆盖。',16,muted)
+        if any(v and v['日期'] in supplements for v in slots):
+            text(x+23,y+256,'每项 5 点。0+补3 表示首答 0 项，开卷后另练 3 项。横线为无记录。',14,muted)
+        else:
+            text(x+23,y+256,'文字表示当天做了什么。分数形式仅指历史检查点覆盖。',16,muted)
         x,y=start(2)
         if last['口径']==EXAMPLE:
             out[0]=out[0].replace('六项学习覆盖、文档增长和产品复核分布','六项学习阶段、文档增长和公开算例')
@@ -465,6 +490,13 @@ def build(data):
         notes[key]=lines[0]
     files={}
     strip,feed,markdown=[],[],[]
+    supplements=data.get('补录清单',{})
+    for day,entry in supplements.items():
+        if day not in dates or not paired(data,day) or entry['更正日'] not in dates or day>entry['更正日']:
+            raise ValueError('补录须与已发布的双卷日结及更正日对应')
+        for name,counts in checklist(entry['来源']).items():
+            if entry[name]!=counts:
+                raise ValueError('补录的检查点与清单不符')
     history_rows=['| 北京日期 | 仓库文档 | Wiki 正文 | 六项学习 | 本批件数 | 几何均分 | 当日图 |',
                   '|---|---:|---:|---:|---:|---:|---|']
     def number(i,k):
@@ -479,7 +511,9 @@ def build(data):
         latest=i==len(days)-1
         base='daily' if latest else 'history/'+key
         for suffix,mobile in [('',False),('-mobile',True)]:
-            files[docs/(base+suffix+'.svg')]=draw({'日报':days[max(0,i-6):i+1], '班报':data.get('班报',[])},mobile)
+            active={day:v for day,v in supplements.items() if v['更正日']<=key}
+            files[docs/(base+suffix+'.svg')]=draw({'日报':days[max(0,i-6):i+1],
+                '班报':data.get('班报',[]),'补录清单':active},mobile)
         pair=paired(data,key)
         if row.get('口径')==EXAMPLE:
             cells="见阶段图 | — | —"
@@ -489,6 +523,9 @@ def build(data):
             outcome=f"新方案 {row['新增']} 套，已复盘 {row['复盘完成']} 套，另复查旧案 {row['旧案复查']} 套"
         elif pair:
             cells='— | — | —'
+            if key in supplements:
+                rec=supplements[key]
+                cells=f"首答 {sum(rec['首答实例'])}/30，另补 {sum(rec['开卷后补练'])} | — | —"
             outcome=f"完成复盘 {pair['合计']} / 实作 {pair['分母']} 件"
         else:
             avg=sum(g*n for g,_,n in row['几何分与覆盖率及件数'])/row['本批件数']
@@ -502,8 +539,15 @@ def build(data):
         detail=(f'<article class="dayItem"><div><time>{key}</time><a href="{base}.svg" class="link">当日图</a>'
                 f'<a href="../{link}" data-path="{link}" class="link">读日报 ↗</a></div>'
                 f'<div><p>{escape(notes[key])}</p><span>{summary}</span></div></article>')
+        lesson=next((c['专题'] for c in data.get('更正记录',[]) if c['日期']==key and c.get('专题')),None)
+        if lesson:
+            if not (root/lesson).is_file():
+                raise ValueError('补练专题不存在')
+            detail=detail.replace('</p>',f'　<a class="link" href="../{escape(lesson)}" data-path="{escape(lesson)}">读补练与复算 ↗</a></p>')
         feed.append(detail)
         markdown.append(f"**[{key}]({link})**　{notes[key]}\n\n{summary}　[看当日图](docs/{base}.svg)")
+        if lesson:
+            markdown[-1]+=f"　[读补练与复算]({lesson})"
     practical=days[-1].get('口径') in (PRACTICE,EXAMPLE)
     shifts=data.get('班报',[])
     anchor=shifts[-1]['日期'] if practical and shifts else dates[-1]
@@ -526,7 +570,7 @@ def build(data):
   <img width="100%" src="docs/daily.svg" alt="最近七天的仓库文档、Wiki 正文、六项学习覆盖和当日复盘。缺报日期不填零。">
 </picture>
 
-**上排看历史，下排看当天复盘。** 六个方向记录当日做了什么。公开算例只比较方案，不计入实战套数。新方案按产品家族计数，复查旧案另列。历史分数形式表示检查点覆盖。正式盲测独立计分。
+**上排看历史，下排看当天复盘。** 六个方向记录当日做了什么。公开算例记录方案比较和局部复验，不计入实战套数。新方案按产品家族计数，复查旧案另列。历史分数形式表示检查点覆盖。正式盲测独立计分。
 
 ### 每天学到什么
 

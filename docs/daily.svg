@@ -11,10 +11,10 @@
 <text x="545" y="142" fill="#007162" font-size="18" font-weight="700" text-anchor="end">近 7 天 · 每天一条记录</text>
 <circle cx="57" cy="174" r="5" fill="#007162"/>
 <text x="70" y="180" fill="#465f70" font-size="16" font-weight="600" text-anchor="start">仓库全部</text>
-<text x="159" y="181" fill="#007162" font-size="19" font-weight="700" text-anchor="start">168 → 174</text>
+<text x="159" y="181" fill="#007162" font-size="19" font-weight="700" text-anchor="start">168 → 175</text>
 <circle cx="299" cy="174" r="5" fill="#ad481f"/>
 <text x="312" y="180" fill="#465f70" font-size="16" font-weight="600" text-anchor="start">Wiki 正文</text>
-<text x="401" y="181" fill="#ad481f" font-size="19" font-weight="700" text-anchor="start">73 → 74</text>
+<text x="401" y="181" fill="#ad481f" font-size="19" font-weight="700" text-anchor="start">73 → 75</text>
 <path d="M71,215 L522,215" stroke="#e2ebef" stroke-width="1" fill="none" stroke-linecap="round"/>
 <path d="M71,251 L522,251" stroke="#e2ebef" stroke-width="1" fill="none" stroke-linecap="round"/>
 <path d="M71,287 L522,287" stroke="#e2ebef" stroke-width="1" fill="none" stroke-linecap="round"/>
@@ -28,20 +28,20 @@
 <path d="M368,251 L378,251" stroke="#a4bac5" stroke-width="2" fill="none" stroke-linecap="round"/>
 <text x="448" y="326" fill="#465f70" font-size="15" font-weight="600" text-anchor="middle">01/01</text>
 <text x="523" y="326" fill="#465f70" font-size="15" font-weight="600" text-anchor="middle">01/02</text>
-<circle cx="223" cy="221.9" r="7" fill="#fff"/>
-<circle cx="223" cy="221.9" r="5" fill="#007162"/>
-<text x="223" y="211.9" fill="#007162" font-size="16" font-weight="700" text-anchor="middle">168</text>
-<path d="M223,221.9 L298,220.6" stroke="#007162" stroke-width="3" fill="none" stroke-linecap="round"/>
-<circle cx="298" cy="220.6" r="7" fill="#fff"/>
-<circle cx="298" cy="220.6" r="5" fill="#007162"/>
-<text x="298" y="210.6" fill="#007162" font-size="16" font-weight="700" text-anchor="middle">170</text>
-<circle cx="448" cy="218.7" r="7" fill="#fff"/>
-<circle cx="448" cy="218.7" r="5" fill="#007162"/>
-<text x="448" y="208.7" fill="#007162" font-size="16" font-weight="700" text-anchor="middle">173</text>
-<path d="M448,218.7 L523,218.0" stroke="#007162" stroke-width="3" fill="none" stroke-linecap="round"/>
+<circle cx="223" cy="222.5" r="7" fill="#fff"/>
+<circle cx="223" cy="222.5" r="5" fill="#007162"/>
+<text x="223" y="212.5" fill="#007162" font-size="16" font-weight="700" text-anchor="middle">168</text>
+<path d="M223,222.5 L298,221.2" stroke="#007162" stroke-width="3" fill="none" stroke-linecap="round"/>
+<circle cx="298" cy="221.2" r="7" fill="#fff"/>
+<circle cx="298" cy="221.2" r="5" fill="#007162"/>
+<text x="298" y="211.2" fill="#007162" font-size="16" font-weight="700" text-anchor="middle">170</text>
+<circle cx="448" cy="219.3" r="7" fill="#fff"/>
+<circle cx="448" cy="219.3" r="5" fill="#007162"/>
+<text x="448" y="209.3" fill="#007162" font-size="16" font-weight="700" text-anchor="middle">173</text>
+<path d="M448,219.3 L523,218.0" stroke="#007162" stroke-width="3" fill="none" stroke-linecap="round"/>
 <circle cx="523" cy="218.0" r="7" fill="#fff"/>
 <circle cx="523" cy="218.0" r="5" fill="#007162"/>
-<text x="523" y="208.0" fill="#007162" font-size="16" font-weight="700" text-anchor="middle">174</text>
+<text x="523" y="208.0" fill="#007162" font-size="16" font-weight="700" text-anchor="middle">175</text>
 <circle cx="223" cy="284.0" r="7" fill="#fff"/>
 <circle cx="223" cy="284.0" r="5" fill="#ad481f"/>
 <text x="223" y="305.0" fill="#ad481f" font-size="16" font-weight="700" text-anchor="middle">73</text>
@@ -49,13 +49,13 @@
 <circle cx="298" cy="284.0" r="7" fill="#fff"/>
 <circle cx="298" cy="284.0" r="5" fill="#ad481f"/>
 <text x="298" y="305.0" fill="#ad481f" font-size="16" font-weight="700" text-anchor="middle">73</text>
-<circle cx="448" cy="283.3" r="7" fill="#fff"/>
-<circle cx="448" cy="283.3" r="5" fill="#ad481f"/>
-<text x="448" y="304.3" fill="#ad481f" font-size="16" font-weight="700" text-anchor="middle">74</text>
-<path d="M448,283.3 L523,283.3" stroke="#ad481f" stroke-width="3" fill="none" stroke-linecap="round"/>
-<circle cx="523" cy="283.3" r="7" fill="#fff"/>
-<circle cx="523" cy="283.3" r="5" fill="#ad481f"/>
-<text x="523" y="304.3" fill="#ad481f" font-size="16" font-weight="700" text-anchor="middle">74</text>
+<circle cx="448" cy="283.4" r="7" fill="#fff"/>
+<circle cx="448" cy="283.4" r="5" fill="#ad481f"/>
+<text x="448" y="304.4" fill="#ad481f" font-size="16" font-weight="700" text-anchor="middle">74</text>
+<path d="M448,283.4 L523,282.7" stroke="#ad481f" stroke-width="3" fill="none" stroke-linecap="round"/>
+<circle cx="523" cy="282.7" r="7" fill="#fff"/>
+<circle cx="523" cy="282.7" r="5" fill="#ad481f"/>
+<text x="523" y="303.7" fill="#ad481f" font-size="16" font-weight="700" text-anchor="middle">75</text>
 <text x="51" y="357" fill="#465f70" font-size="16" font-weight="500" text-anchor="start">Wiki 正文已计入仓库总数。缺报日留空，折线断开。</text>
 <rect x="592" y="100" width="540" height="278" rx="16" fill="#ffffff"/>
 <rect x="615" y="123" width="6" height="23" rx="3" fill="#007162"/>
@@ -75,14 +75,14 @@
 <text x="801" y="194" fill="#9aadb7" font-size="15" font-weight="600" text-anchor="middle">–</text>
 <rect x="832" y="178" width="50" height="22" rx="4" fill="#168979"/>
 <text x="857" y="194" fill="#fff" font-size="15" font-weight="600" text-anchor="middle">4/5</text>
-<rect x="888" y="178" width="50" height="22" rx="4" fill="#f3f6f8"/>
-<text x="913" y="194" fill="#9aadb7" font-size="15" font-weight="600" text-anchor="middle">–</text>
+<rect x="888" y="178" width="50" height="22" rx="4" fill="#168979"/>
+<text x="913" y="194" fill="#fff" font-size="15" font-weight="600" text-anchor="middle">4/5</text>
 <rect x="944" y="178" width="50" height="22" rx="4" fill="#f3f6f8"/>
 <text x="969" y="194" fill="#9aadb7" font-size="15" font-weight="600" text-anchor="middle">–</text>
 <rect x="1000" y="178" width="50" height="22" rx="4" fill="#faead9"/>
 <text x="1025" y="194" fill="#ad481f" font-size="14" font-weight="600" text-anchor="middle">待补</text>
-<rect x="1056" y="178" width="50" height="22" rx="4" fill="#faead9"/>
-<text x="1081" y="194" fill="#ad481f" font-size="14" font-weight="600" text-anchor="middle">待补</text>
+<rect x="1056" y="178" width="50" height="22" rx="4" fill="#cfede8"/>
+<text x="1081" y="194" fill="#007162" font-size="14" font-weight="600" text-anchor="middle">比选</text>
 <text x="614" y="221" fill="#102e41" font-size="17" font-weight="550" text-anchor="start">行位</text>
 <rect x="720" y="204" width="50" height="22" rx="4" fill="#f3f6f8"/>
 <text x="745" y="220" fill="#9aadb7" font-size="15" font-weight="600" text-anchor="middle">–</text>
@@ -90,14 +90,14 @@
 <text x="801" y="220" fill="#9aadb7" font-size="15" font-weight="600" text-anchor="middle">–</text>
 <rect x="832" y="204" width="50" height="22" rx="4" fill="#61bca6"/>
 <text x="857" y="220" fill="#102e41" font-size="15" font-weight="600" text-anchor="middle">3/5</text>
-<rect x="888" y="204" width="50" height="22" rx="4" fill="#f3f6f8"/>
-<text x="913" y="220" fill="#9aadb7" font-size="15" font-weight="600" text-anchor="middle">–</text>
+<rect x="888" y="204" width="50" height="22" rx="4" fill="#a6dfd2"/>
+<text x="913" y="220" fill="#102e41" font-size="15" font-weight="600" text-anchor="middle">2/5</text>
 <rect x="944" y="204" width="50" height="22" rx="4" fill="#f3f6f8"/>
 <text x="969" y="220" fill="#9aadb7" font-size="15" font-weight="600" text-anchor="middle">–</text>
 <rect x="1000" y="204" width="50" height="22" rx="4" fill="#e2edf9"/>
 <text x="1025" y="220" fill="#294b77" font-size="14" font-weight="600" text-anchor="middle">研读</text>
-<rect x="1056" y="204" width="50" height="22" rx="4" fill="#faead9"/>
-<text x="1081" y="220" fill="#ad481f" font-size="14" font-weight="600" text-anchor="middle">待补</text>
+<rect x="1056" y="204" width="50" height="22" rx="4" fill="#184c64"/>
+<text x="1081" y="220" fill="#fff" font-size="14" font-weight="600" text-anchor="middle">复验</text>
 <text x="614" y="247" fill="#102e41" font-size="17" font-weight="550" text-anchor="start">斜顶</text>
 <rect x="720" y="230" width="50" height="22" rx="4" fill="#f3f6f8"/>
 <text x="745" y="246" fill="#9aadb7" font-size="15" font-weight="600" text-anchor="middle">–</text>
@@ -105,14 +105,14 @@
 <text x="801" y="246" fill="#9aadb7" font-size="15" font-weight="600" text-anchor="middle">–</text>
 <rect x="832" y="230" width="50" height="22" rx="4" fill="#e7ecef"/>
 <text x="857" y="246" fill="#102e41" font-size="15" font-weight="600" text-anchor="middle">0/5</text>
-<rect x="888" y="230" width="50" height="22" rx="4" fill="#f3f6f8"/>
-<text x="913" y="246" fill="#9aadb7" font-size="15" font-weight="600" text-anchor="middle">–</text>
+<rect x="888" y="230" width="50" height="22" rx="4" fill="#e7ecef"/>
+<text x="913" y="246" fill="#102e41" font-size="15" font-weight="600" text-anchor="middle">0/5</text>
 <rect x="944" y="230" width="50" height="22" rx="4" fill="#f3f6f8"/>
 <text x="969" y="246" fill="#9aadb7" font-size="15" font-weight="600" text-anchor="middle">–</text>
 <rect x="1000" y="230" width="50" height="22" rx="4" fill="#faead9"/>
 <text x="1025" y="246" fill="#ad481f" font-size="14" font-weight="600" text-anchor="middle">待补</text>
-<rect x="1056" y="230" width="50" height="22" rx="4" fill="#faead9"/>
-<text x="1081" y="246" fill="#ad481f" font-size="14" font-weight="600" text-anchor="middle">待补</text>
+<rect x="1056" y="230" width="50" height="22" rx="4" fill="#184c64"/>
+<text x="1081" y="246" fill="#fff" font-size="14" font-weight="600" text-anchor="middle">复验</text>
 <text x="614" y="273" fill="#102e41" font-size="17" font-weight="550" text-anchor="start">顶出</text>
 <rect x="720" y="256" width="50" height="22" rx="4" fill="#f3f6f8"/>
 <text x="745" y="272" fill="#9aadb7" font-size="15" font-weight="600" text-anchor="middle">–</text>
@@ -120,14 +120,14 @@
 <text x="801" y="272" fill="#9aadb7" font-size="15" font-weight="600" text-anchor="middle">–</text>
 <rect x="832" y="256" width="50" height="22" rx="4" fill="#61bca6"/>
 <text x="857" y="272" fill="#102e41" font-size="15" font-weight="600" text-anchor="middle">3/5</text>
-<rect x="888" y="256" width="50" height="22" rx="4" fill="#f3f6f8"/>
-<text x="913" y="272" fill="#9aadb7" font-size="15" font-weight="600" text-anchor="middle">–</text>
+<rect x="888" y="256" width="50" height="22" rx="4" fill="#e2edf9"/>
+<text x="913" y="272" fill="#294b77" font-size="13" font-weight="600" text-anchor="middle">0+补3</text>
 <rect x="944" y="256" width="50" height="22" rx="4" fill="#f3f6f8"/>
 <text x="969" y="272" fill="#9aadb7" font-size="15" font-weight="600" text-anchor="middle">–</text>
 <rect x="1000" y="256" width="50" height="22" rx="4" fill="#007162"/>
 <text x="1025" y="272" fill="#fff" font-size="14" font-weight="600" text-anchor="middle">核查</text>
-<rect x="1056" y="256" width="50" height="22" rx="4" fill="#e2edf9"/>
-<text x="1081" y="272" fill="#294b77" font-size="14" font-weight="600" text-anchor="middle">研读</text>
+<rect x="1056" y="256" width="50" height="22" rx="4" fill="#184c64"/>
+<text x="1081" y="272" fill="#fff" font-size="14" font-weight="600" text-anchor="middle">复验</text>
 <text x="614" y="299" fill="#102e41" font-size="17" font-weight="550" text-anchor="start">进胶</text>
 <rect x="720" y="282" width="50" height="22" rx="4" fill="#f3f6f8"/>
 <text x="745" y="298" fill="#9aadb7" font-size="15" font-weight="600" text-anchor="middle">–</text>
@@ -135,8 +135,8 @@
 <text x="801" y="298" fill="#9aadb7" font-size="15" font-weight="600" text-anchor="middle">–</text>
 <rect x="832" y="282" width="50" height="22" rx="4" fill="#61bca6"/>
 <text x="857" y="298" fill="#102e41" font-size="15" font-weight="600" text-anchor="middle">3/5</text>
-<rect x="888" y="282" width="50" height="22" rx="4" fill="#f3f6f8"/>
-<text x="913" y="298" fill="#9aadb7" font-size="15" font-weight="600" text-anchor="middle">–</text>
+<rect x="888" y="282" width="50" height="22" rx="4" fill="#e7ecef"/>
+<text x="913" y="298" fill="#102e41" font-size="15" font-weight="600" text-anchor="middle">0/5</text>
 <rect x="944" y="282" width="50" height="22" rx="4" fill="#f3f6f8"/>
 <text x="969" y="298" fill="#9aadb7" font-size="15" font-weight="600" text-anchor="middle">–</text>
 <rect x="1000" y="282" width="50" height="22" rx="4" fill="#cfede8"/>
@@ -150,15 +150,15 @@
 <text x="801" y="324" fill="#9aadb7" font-size="15" font-weight="600" text-anchor="middle">–</text>
 <rect x="832" y="308" width="50" height="22" rx="4" fill="#a6dfd2"/>
 <text x="857" y="324" fill="#102e41" font-size="15" font-weight="600" text-anchor="middle">2/5</text>
-<rect x="888" y="308" width="50" height="22" rx="4" fill="#f3f6f8"/>
-<text x="913" y="324" fill="#9aadb7" font-size="15" font-weight="600" text-anchor="middle">–</text>
+<rect x="888" y="308" width="50" height="22" rx="4" fill="#e7ecef"/>
+<text x="913" y="324" fill="#102e41" font-size="15" font-weight="600" text-anchor="middle">0/5</text>
 <rect x="944" y="308" width="50" height="22" rx="4" fill="#f3f6f8"/>
 <text x="969" y="324" fill="#9aadb7" font-size="15" font-weight="600" text-anchor="middle">–</text>
 <rect x="1000" y="308" width="50" height="22" rx="4" fill="#faead9"/>
 <text x="1025" y="324" fill="#ad481f" font-size="14" font-weight="600" text-anchor="middle">待补</text>
-<rect x="1056" y="308" width="50" height="22" rx="4" fill="#faead9"/>
-<text x="1081" y="324" fill="#ad481f" font-size="14" font-weight="600" text-anchor="middle">待补</text>
-<text x="615" y="356" fill="#465f70" font-size="16" font-weight="500" text-anchor="start">文字表示当天做了什么。分数形式仅指历史检查点覆盖。</text>
+<rect x="1056" y="308" width="50" height="22" rx="4" fill="#184c64"/>
+<text x="1081" y="324" fill="#fff" font-size="14" font-weight="600" text-anchor="middle">复验</text>
+<text x="615" y="356" fill="#465f70" font-size="14" font-weight="500" text-anchor="start">每项 5 点。0+补3 表示首答 0 项，开卷后另练 3 项。横线为无记录。</text>
 <rect x="28" y="398" width="540" height="278" rx="16" fill="#ffffff"/>
 <rect x="51" y="421" width="6" height="23" rx="3" fill="#007162"/>
 <text x="68" y="440" fill="#102e41" font-size="21" font-weight="700" text-anchor="start">公开算例</text>
@@ -181,11 +181,11 @@
 <text x="632" y="440" fill="#102e41" font-size="21" font-weight="700" text-anchor="start">今天带走什么</text>
 <text x="1109" y="440" fill="#007162" font-size="18" font-weight="700" text-anchor="end">见当日日报</text>
 <text x="616" y="483" fill="#007162" font-size="17" font-weight="700" text-anchor="start">改动</text>
-<text x="681" y="483" fill="#102e41" font-size="19" font-weight="550" text-anchor="start">把第二个浇口移到同一件的对侧</text>
+<text x="681" y="483" fill="#102e41" font-size="19" font-weight="550" text-anchor="start">改成先抽侧芯，再顶出产品</text>
 <text x="616" y="536" fill="#007162" font-size="17" font-weight="700" text-anchor="start">发现</text>
-<text x="681" y="536" fill="#102e41" font-size="19" font-weight="550" text-anchor="start">最远路径减半，汇合从一处变两处</text>
+<text x="681" y="536" fill="#102e41" font-size="19" font-weight="550" text-anchor="start">同步走到四成时出现最大重叠</text>
 <text x="616" y="589" fill="#007162" font-size="17" font-weight="700" text-anchor="start">再验</text>
-<text x="681" y="589" fill="#102e41" font-size="19" font-weight="550" text-anchor="start">把汇合位置与受力孔叠在一起看</text>
+<text x="681" y="589" fill="#102e41" font-size="19" font-weight="550" text-anchor="start">退板前查提离量，提速后查水量</text>
 <path d="M616,614 L1108,614" stroke="#dbe5e9" stroke-width="1" fill="none" stroke-linecap="round"/>
 <text x="616" y="649" fill="#465f70" font-size="16" font-weight="500" text-anchor="start">这里只比较理想条件，实际表现还要用产品和工艺验证。</text>
 </svg>
